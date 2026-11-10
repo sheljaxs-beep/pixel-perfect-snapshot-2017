@@ -1,6 +1,7 @@
 # STEILZA roadmap
 
 - [x] Phase 1 — Frontend & brand design (homepage, header/nav, category & collection pages, product cards & detail, footer) — awaiting design approval
+- [ ] Phase 1b — Immersive 3D upgrade: 3D hero scene (desktop) + static mobile hero, tilt category & product cards with Quick View, PDP gallery transitions, layered collection showcase, scroll reveals, brand story section, magnetic buttons, gold cursor glow, page transitions, bag animation, reduced-motion support
 - [ ] Phase 2 — Database: tables, sign-in, image storage, security rules; move products/categories/collections/settings into the database (blocked on: design approval)
 - [ ] Phase 3 — Shopping: server-validated cart, coupons, search, customer accounts, guest checkout, custom order enquiries
 - [ ] Phase 4 — Admin dashboard: products, inventory, orders, collections, coupons, homepage content, analytics
