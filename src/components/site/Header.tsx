@@ -12,7 +12,7 @@ import { CartDrawer } from "./CartDrawer";
 type Mega = "shop" | "collections" | null;
 
 const navLink =
-  "eyebrow relative whitespace-nowrap py-2 tracking-[0.16em] 2xl:tracking-[0.22em] text-on-navy transition-colors hover:text-gold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 data-[status=active]:text-gold";
+  "eyebrow relative whitespace-nowrap py-2 tracking-[0.16em] text-on-navy transition-colors hover:text-gold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 data-[status=active]:text-gold";
 
 export function Header() {
   const [mega, setMega] = useState<Mega>(null);
@@ -40,7 +40,7 @@ export function Header() {
           </div>
           <Wordmark className="xl:hidden" />
 
-          <nav aria-label="Main" className="hidden items-center justify-center gap-5 xl:flex 2xl:gap-8">
+          <nav aria-label="Main" className="hidden items-center justify-center gap-5 xl:flex 2xl:gap-9">
             <Link to="/" className={navLink} activeOptions={{ exact: true }} onMouseEnter={() => setMega(null)}>
               Home
             </Link>
