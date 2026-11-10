@@ -8,7 +8,7 @@ export function Parallax({ offset = 40, className, children }: { offset?: number
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
   return (
-    <motion.div ref={ref} className={className} style={reduce ? undefined : { y }}>
+    <motion.div ref={ref} className={className} style={reduce ? {} : { y }}>
       {children}
     </motion.div>
   );
