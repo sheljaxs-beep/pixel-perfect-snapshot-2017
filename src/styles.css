@@ -112,6 +112,13 @@
   --gradient-veil-bottom: linear-gradient(0deg, oklch(0.21 0.032 264.7 / 85%) 0%, oklch(0.21 0.032 264.7 / 0%) 60%);
   --shadow-card: 0 1px 0 oklch(0.87 0.022 78), 0 24px 40px -28px oklch(0.21 0.032 264.7 / 35%);
   --shadow-lift: 0 30px 60px -30px oklch(0.21 0.032 264.7 / 45%);
+  --shadow-float: 0 40px 70px -35px oklch(0.21 0.032 264.7 / 55%), 0 0 0 1px oklch(0.74 0.086 82 / 35%);
+  --gradient-sheen: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), oklch(0.859 0.053 82.2 / 28%), transparent 45%);
+  --gradient-hero-atmosphere:
+    radial-gradient(60% 70% at 72% 45%, oklch(0.36 0.05 255 / 85%) 0%, transparent 70%),
+    radial-gradient(35% 40% at 80% 20%, oklch(0.74 0.086 82 / 14%) 0%, transparent 70%),
+    linear-gradient(180deg, oklch(0.19 0.03 264.7) 0%, oklch(0.21 0.032 264.7) 60%, oklch(0.17 0.028 264.7) 100%);
+  --gradient-cursor: radial-gradient(circle, oklch(0.859 0.053 82.2 / 16%) 0%, oklch(0.74 0.086 82 / 6%) 35%, transparent 70%);
 
   --chart-1: var(--gold);
   --chart-2: var(--navy);
@@ -202,6 +209,41 @@
   box-shadow: var(--shadow-lift);
 }
 
+@utility hero-atmosphere {
+  background: var(--gradient-hero-atmosphere);
+}
+
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+
+/* Tilt card: lifts and gains a gold hairline + pointer sheen on hover */
+@utility tilt-surface {
+  transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover {
+    box-shadow: var(--shadow-float);
+  }
+  &:hover .tilt-sheen {
+    opacity: 1;
+  }
+}
+
+@utility tilt-sheen {
+  background: var(--gradient-sheen);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  mix-blend-mode: soft-light;
+}
+
+@utility cursor-glow {
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 9999px;
+  background: var(--gradient-cursor);
+  mix-blend-mode: screen;
+}
+
 @utility container-lux {
   width: 100%;
   max-width: 88rem;
@@ -228,6 +270,28 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+@keyframes bag-bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.25) rotate(-8deg); }
+  60% { transform: scale(0.95) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@utility animate-bag-bump {
+  animation: bag-bump 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility loading-shimmer {
+  background: linear-gradient(90deg, transparent 0%, oklch(0.74 0.086 82 / 55%) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s linear infinite;
 }
 
 @keyframes slow-zoom {

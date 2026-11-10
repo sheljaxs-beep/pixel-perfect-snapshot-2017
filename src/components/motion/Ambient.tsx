@@ -1,6 +1,6 @@
 import { useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRichMotion } from "./useFinePointer";
 
 /** Subtle champagne glow that trails the cursor on desktop. Purely decorative. */
@@ -42,8 +42,12 @@ export function RouteProgress() {
 /** Gentle fade on each page change; never blocks navigation. */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const first = useRef(true);
+  useEffect(() => {
+    first.current = false;
+  }, []);
   return (
-    <motion.div key={path} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div key={path} initial={first.current ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </motion.div>
   );
