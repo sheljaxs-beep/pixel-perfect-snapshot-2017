@@ -40,7 +40,7 @@ export function Header() {
           </div>
           <Wordmark className="xl:hidden" />
 
-          <nav aria-label="Main" className="hidden items-center justify-center gap-5 xl:flex 2xl:gap-9">
+          <nav aria-label="Main" className="hidden items-center justify-center gap-5 xl:flex 2xl:gap-7">
             <Link to="/" className={navLink} activeOptions={{ exact: true }} onMouseEnter={() => setMega(null)}>
               Home
             </Link>
