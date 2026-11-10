@@ -25,7 +25,7 @@ export function Tilt({ max = 7, className, children }: { max?: number; className
         ref={ref}
         data-tilt=""
         className="tilt-surface relative h-full"
-        style={rich ? { rotateX: rx, rotateY: ry, y: lift, transformStyle: "preserve-3d" } : undefined}
+        style={rich ? { rotateX: rx, rotateY: ry, y: lift, transformStyle: "preserve-3d" } : {}}
         onPointerMove={(e) => {
           if (!rich || !ref.current) return;
           const r = ref.current.getBoundingClientRect();

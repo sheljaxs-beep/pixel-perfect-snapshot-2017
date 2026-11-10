@@ -12,7 +12,7 @@ export function Magnetic({ strength = 0.18, children, className }: { strength?: 
     <motion.div
       ref={ref}
       className={className ?? "inline-block"}
-      style={rich ? { x, y } : undefined}
+      style={rich ? { x, y } : {}}
       onPointerMove={(e) => {
         if (!rich || !ref.current) return;
         const r = ref.current.getBoundingClientRect();
