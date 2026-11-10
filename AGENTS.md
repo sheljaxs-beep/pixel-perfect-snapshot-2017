@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Catalogue data (products, categories, collections, site settings) lives in `src/lib/catalog.ts` during Phase 1; Phase 2 replaces it with database reads, so UI must only consume it through the exported helpers.
+- Cart and wishlist state lives in `src/lib/store.tsx` (React context + localStorage) until server-backed carts arrive; prices must be re-validated on the server before checkout.
+- Shared storefront UI lives in `src/components/site/`; brand logos are CDN asset pointers in `src/assets/brand/`.
