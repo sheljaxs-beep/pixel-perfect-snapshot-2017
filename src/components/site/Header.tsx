@@ -12,7 +12,7 @@ import { CartDrawer } from "./CartDrawer";
 type Mega = "shop" | "collections" | null;
 
 const navLink =
-  "eyebrow relative py-2 text-on-navy transition-colors hover:text-gold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 data-[status=active]:text-gold";
+  "eyebrow relative whitespace-nowrap py-2 tracking-[0.16em] 2xl:tracking-[0.22em] text-on-navy transition-colors hover:text-gold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 data-[status=active]:text-gold";
 
 export function Header() {
   const [mega, setMega] = useState<Mega>(null);
@@ -27,7 +27,7 @@ export function Header() {
         <p className="eyebrow container-lux text-[9px] tracking-[0.16em] text-gold-light sm:text-[10px] sm:tracking-[0.24em]">{siteSettings.announcement}</p>
       </div>
       <header className="sticky top-0 z-40 border-b border-navy-line bg-navy" onMouseLeave={() => setMega(null)}>
-        <div className="container-lux grid h-18 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 xl:grid-cols-[auto_1fr_auto] xl:gap-10">
+        <div className="container-lux grid h-18 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 xl:grid-cols-[auto_1fr_auto] xl:gap-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               aria-label="Open menu"
@@ -40,7 +40,7 @@ export function Header() {
           </div>
           <Wordmark className="xl:hidden" />
 
-          <nav aria-label="Main" className="hidden items-center justify-center gap-7 xl:flex 2xl:gap-9">
+          <nav aria-label="Main" className="hidden items-center justify-center gap-5 xl:flex 2xl:gap-8">
             <Link to="/" className={navLink} activeOptions={{ exact: true }} onMouseEnter={() => setMega(null)}>
               Home
             </Link>
@@ -155,7 +155,7 @@ export function Header() {
 
       {/* Mobile menu */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-[88%] max-w-sm overflow-y-auto border-navy-line bg-navy p-0 text-on-navy [&>button]:text-on-navy">
+        <SheetContent side="left" className="w-[88%] max-w-sm overflow-y-auto border-navy-line bg-navy p-0 text-on-navy [&>button]:text-on-navy [&>button]:data-[state=open]:bg-transparent">
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <SheetDescription className="sr-only">Site navigation</SheetDescription>
           <div className="border-b border-navy-line px-6 py-6">

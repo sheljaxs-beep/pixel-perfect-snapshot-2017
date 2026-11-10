@@ -137,7 +137,7 @@ function SignatureCollections() {
           intro="Each collection begins with a single inspiration — a garden, a tide, a sky full of stars."
           tone="dark"
         />
-        <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+        <div className="mt-16 grid grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-3 md:gap-4 lg:auto-rows-[280px]">
           {collections.map((c, i) => (
             <Link
               key={c.slug}
@@ -145,7 +145,7 @@ function SignatureCollections() {
               params={{ slug: c.slug }}
               className={
                 "group relative block overflow-hidden " +
-                (i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : i === 5 ? "col-span-2 aspect-[2/1] md:col-span-1 md:aspect-square" : "aspect-square")
+                (i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : i === 5 ? "col-span-2 aspect-[2/1] md:col-span-1 md:aspect-auto" : "aspect-square md:aspect-auto")
               }
             >
               <img src={c.image} alt={c.name} width={1024} height={1024} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
