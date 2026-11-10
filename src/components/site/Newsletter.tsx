@@ -26,7 +26,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
       onSubmit={(e) => {
         e.preventDefault();
         const r = emailSchema.safeParse(email);
-        if (!r.success) return setError(r.error.issues[0].message);
+        if (!r.success) return setError(r.error.issues[0]?.message ?? "Please enter a valid email address");
         setError(null);
         setDone(true);
       }}

@@ -5,7 +5,9 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { ProductCard } from "@/components/site/ProductCard";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { NewsletterForm } from "@/components/site/Newsletter";
-import { bestsellers, categories, collections, demoTestimonials, images, newArrivals, products, siteSettings } from "@/lib/catalog";
+import { bestsellers, categories, collections, demoTestimonials, getProduct, images, newArrivals, products, siteSettings } from "@/lib/catalog";
+
+const imageOf = (slug: string) => getProduct(slug)?.images[0] ?? images.heroModel;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -233,10 +235,10 @@ function WhySteilza() {
 }
 
 const occasions = [
-  { icon: Cake, title: "Birthday", note: "Joyful florals", slug: "floral-essence", image: products[5].images[0] },
-  { icon: Gift, title: "Anniversary", note: "Golden keepsakes", slug: "golden-aura", image: products[9].images[0] },
-  { icon: PartyPopper, title: "Festive", note: "Midnight shimmer", slug: "midnight-elegance", image: products[3].images[0] },
-  { icon: Sparkles, title: "Special Occasions", note: "Celestial statements", slug: "celestial-art", image: products[6].images[0] },
+  { icon: Cake, title: "Birthday", note: "Joyful florals", slug: "floral-essence", image: imageOf("pink-blossom-earrings") },
+  { icon: Gift, title: "Anniversary", note: "Golden keepsakes", slug: "golden-aura", image: imageOf("golden-aura-necklace") },
+  { icon: PartyPopper, title: "Festive", note: "Midnight shimmer", slug: "midnight-elegance", image: imageOf("midnight-floral-necklace") },
+  { icon: Sparkles, title: "Special Occasions", note: "Celestial statements", slug: "celestial-art", image: imageOf("aurora-resin-pendant") },
 ];
 
 function Gifting() {
@@ -294,7 +296,7 @@ function Testimonials() {
 }
 
 function InstagramGallery() {
-  const shots = [products[0], products[1], products[3], products[6], products[2], products[8]];
+  const shots = products.slice(0, 6);
   return (
     <section className="py-24 md:py-32">
       <div className="container-lux">

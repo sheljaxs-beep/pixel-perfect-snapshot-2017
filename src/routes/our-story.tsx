@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { FullLogo } from "@/components/site/Logo";
-import { images, products } from "@/lib/catalog";
+import { getProduct, images } from "@/lib/catalog";
 
 export const Route = createFileRoute("/our-story")({
   head: () => ({
@@ -41,8 +41,8 @@ function OurStory() {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <img src={products[0].images[0]} alt="Botanical Bloom Earrings" width={600} height={800} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-          <img src={products[1].images[0]} alt="Ocean Whisper Pendant" width={600} height={800} loading="lazy" className="mt-12 aspect-[3/4] w-full object-cover" />
+          <img src={getProduct("botanical-bloom-earrings")?.images[0]} alt="Botanical Bloom Earrings" width={600} height={800} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+          <img src={getProduct("ocean-whisper-pendant")?.images[0]} alt="Ocean Whisper Pendant" width={600} height={800} loading="lazy" className="mt-12 aspect-[3/4] w-full object-cover" />
         </div>
       </section>
 
