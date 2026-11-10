@@ -24,10 +24,10 @@ export function Header() {
   return (
     <>
       <div className="bg-navy-deep py-2 text-center">
-        <p className="eyebrow container-lux text-[10px] text-gold-light">{siteSettings.announcement}</p>
+        <p className="eyebrow container-lux text-[9px] tracking-[0.16em] text-gold-light sm:text-[10px] sm:tracking-[0.24em]">{siteSettings.announcement}</p>
       </div>
       <header className="sticky top-0 z-40 border-b border-navy-line bg-navy" onMouseLeave={() => setMega(null)}>
-        <div className="container-lux grid h-18 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 xl:grid-cols-[auto_1fr_auto]">
+        <div className="container-lux grid h-18 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 xl:grid-cols-[auto_1fr_auto] xl:gap-10">
           <div className="flex min-w-0 items-center gap-3">
             <button
               aria-label="Open menu"

@@ -53,7 +53,7 @@ function Hero() {
         className="animate-slow-zoom absolute inset-0 -z-10 h-full w-full object-cover object-[70%_center]"
       />
       <div className="veil-left absolute inset-0 -z-10" />
-      <div className="container-lux flex min-h-[78vh] items-center py-24 md:min-h-[86vh]">
+      <div className="container-lux flex min-h-[min(78vh,720px)] items-center py-24 md:min-h-[min(86vh,820px)]">
         <div className="animate-fade-up max-w-xl">
           <p className="eyebrow text-gold">Handcrafted resin art jewellery</p>
           <h1 className="display-xl mt-6 text-on-navy">
@@ -80,7 +80,7 @@ function ShopByCategory() {
   return (
     <section className="container-lux py-24 md:py-32">
       <SectionHeading eyebrow="Shop by category" title="Discover Your Style" />
-      <div className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0">
+      <div className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0">
         {categories.map((c, i) => (
           <Link
             key={c.slug}
@@ -113,7 +113,7 @@ function NewArrivals() {
       <div className="container-lux">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading eyebrow="New arrivals" title="New Expressions of Art" align="left" />
-          <Button variant="link-gold" asChild>
+          <Button variant="link-gold" className="h-auto px-0 py-2" asChild>
             <Link to="/shop">View all new pieces</Link>
           </Button>
         </div>
@@ -137,7 +137,7 @@ function SignatureCollections() {
           intro="Each collection begins with a single inspiration — a garden, a tide, a sky full of stars."
           tone="dark"
         />
-        <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2 md:gap-4">
+        <div className="mt-16 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
           {collections.map((c, i) => (
             <Link
               key={c.slug}
@@ -145,7 +145,7 @@ function SignatureCollections() {
               params={{ slug: c.slug }}
               className={
                 "group relative block overflow-hidden " +
-                (i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : i === 3 ? "col-span-2 aspect-[2/1] md:aspect-auto" : "aspect-square")
+                (i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : i === 5 ? "col-span-2 aspect-[2/1] md:col-span-1 md:aspect-square" : "aspect-square")
               }
             >
               <img src={c.image} alt={c.name} width={1024} height={1024} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
@@ -312,7 +312,7 @@ function InstagramGallery() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Button variant="link-gold" asChild>
+          <Button variant="link-gold" className="h-auto px-0 py-2" asChild>
             <a href={siteSettings.social.instagram} target="_blank" rel="noreferrer">Follow us on Instagram</a>
           </Button>
         </div>
