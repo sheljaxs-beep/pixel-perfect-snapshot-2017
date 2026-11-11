@@ -15,6 +15,8 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Toaster } from "@/components/ui/sonner";
 import { StoreProvider } from "@/lib/store";
+import { MotionConfig } from "framer-motion";
+import { CursorGlow, PageTransition, RouteProgress } from "@/components/motion/Ambient";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -135,13 +137,19 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <StoreProvider>
-        <Header />
-        <main id="main">
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </main>
-        <Footer />
-        <Toaster position="bottom-center" />
+        <MotionConfig reducedMotion="user">
+          <RouteProgress />
+          <Header />
+          <main id="main">
+            <PageTransition>
+              {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+              <Outlet />
+            </PageTransition>
+          </main>
+          <Footer />
+          <CursorGlow />
+          <Toaster position="bottom-center" />
+        </MotionConfig>
       </StoreProvider>
     </QueryClientProvider>
   );

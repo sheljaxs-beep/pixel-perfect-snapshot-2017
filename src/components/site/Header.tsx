@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { categories, collections, newArrivals, siteSettings } from "@/lib/catalog";
 import { useStore } from "@/lib/store";
@@ -82,7 +82,7 @@ export function Header() {
               <Count n={wishlist.length} />
             </Link>
             <IconButton label={`Shopping bag, ${cartCount} items`} onClick={() => setCartOpen(true)}>
-              <ShoppingBag className="size-[18px]" strokeWidth={1.5} />
+              <BagIcon count={cartCount} />
               <Count n={cartCount} />
             </IconButton>
           </div>
@@ -217,6 +217,24 @@ function Count({ n }: { n: number }) {
   return (
     <span className="absolute top-1 right-0.5 grid min-w-4 place-items-center rounded-full bg-gold px-1 text-[10px] leading-4 font-semibold text-navy">
       {n}
+    </span>
+  );
+}
+
+/** Bag icon that gives a small bounce whenever something is added. */
+function BagIcon({ count }: { count: number }) {
+  const prev = useRef(count);
+  const since = useRef(0);
+  const [bump, setBump] = useState(0);
+  useEffect(() => {
+    if (!since.current) since.current = Date.now();
+    // Ignore the jump from restoring a saved bag right after the page loads.
+    if (count > prev.current && Date.now() - since.current > 1000) setBump((b) => b + 1);
+    prev.current = count;
+  }, [count]);
+  return (
+    <span key={bump} className={cn("inline-grid", bump > 0 && "animate-bag-bump")}>
+      <ShoppingBag className="size-[18px]" strokeWidth={1.5} />
     </span>
   );
 }
