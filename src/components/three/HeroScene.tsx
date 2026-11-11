@@ -341,7 +341,7 @@ export default function HeroScene({ onReady }: { onReady: () => void }) {
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0 });
+    const io = new IntersectionObserver((entries) => setVisible(entries[0]?.isIntersecting ?? true), { threshold: 0 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
