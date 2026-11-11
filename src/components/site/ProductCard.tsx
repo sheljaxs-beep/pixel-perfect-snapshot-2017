@@ -1,18 +1,23 @@
 import { Link } from "@tanstack/react-router";
-import { Heart, Plus } from "lucide-react";
+import { Eye, Heart, Plus } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import { availability, effectivePrice, formatINR, type Product } from "@/lib/catalog";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { Tilt, TiltSheen } from "@/components/motion/Tilt";
+import { QuickView } from "./QuickView";
 
 export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const { addToCart, toggleWishlist, isWishlisted, setCartOpen } = useStore();
   const wished = isWishlisted(product.slug);
   const avail = availability(product);
   const onSale = product.salePrice !== undefined;
+  const [quick, setQuick] = useState(false);
 
   return (
     <article className="group relative flex flex-col">
+      <Tilt max={5}>
       <div className="relative aspect-square overflow-hidden bg-card">
         <Link to="/product/$slug" params={{ slug: product.slug }} aria-label={product.name} className="block h-full">
           <img
@@ -21,7 +26,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             width={600}
             height={600}
             loading={priority ? "eager" : "lazy"}
-            className="h-full w-full object-cover transition-all duration-700 group-hover:scale-[1.04]"
+            className="tilt-parallax h-full w-full object-cover"
           />
           {product.images[1] && (
             <img
@@ -31,10 +36,11 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               width={600}
               height={600}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+              className="tilt-parallax absolute inset-0 h-full w-full object-cover opacity-0 group-hover:opacity-100"
             />
           )}
         </Link>
+        <TiltSheen />
 
         <div className="pointer-events-none absolute top-3 left-3 flex flex-col items-start gap-1.5">
           {avail === "sold-out" ? (
@@ -60,18 +66,30 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           <Heart className={cn("size-4", wished && "fill-gold text-gold")} strokeWidth={1.5} />
         </button>
 
-        {avail !== "sold-out" && (
+        <div className="absolute inset-x-3 bottom-3 flex gap-2 transition-all duration-300 lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-within:translate-y-0 lg:focus-within:opacity-100">
+          {avail !== "sold-out" && (
+            <button
+              onClick={() => {
+                addToCart(product.slug);
+                setCartOpen(true);
+              }}
+              className="eyebrow flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 bg-primary px-2 text-primary-foreground transition-colors hover:bg-navy-deep"
+            >
+              <Plus className="size-3.5 shrink-0" /> <span className="truncate">Add to bag</span>
+            </button>
+          )}
           <button
-            onClick={() => {
-              addToCart(product.slug);
-              setCartOpen(true);
-            }}
-            className="eyebrow absolute inset-x-3 bottom-3 flex h-11 cursor-pointer items-center justify-center gap-2 bg-primary text-primary-foreground transition-all duration-300 hover:bg-navy-deep lg:translate-y-3 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:focus-visible:translate-y-0 lg:focus-visible:opacity-100"
+            onClick={() => setQuick(true)}
+            aria-label={`Quick view ${product.name}`}
+            title="Quick view"
+            className="ml-auto grid size-11 shrink-0 cursor-pointer place-items-center bg-card/95 text-primary transition-colors hover:text-gold"
           >
-            <Plus className="size-3.5" /> Add to bag
+            <Eye className="size-4" strokeWidth={1.5} />
           </button>
-        )}
+        </div>
       </div>
+      </Tilt>
+      <QuickView product={product} open={quick} onOpenChange={setQuick} />
 
       <div className="pt-4 text-center">
         <Link to="/product/$slug" params={{ slug: product.slug }} className="font-display text-xl leading-tight text-primary transition-colors hover:text-gold">
