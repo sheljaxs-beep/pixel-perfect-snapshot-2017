@@ -34,3 +34,4 @@ use the editor.
 - Catalogue data (products, categories, collections, site settings) lives in `src/lib/catalog.ts` during Phase 1; Phase 2 replaces it with database reads, so UI must only consume it through the exported helpers.
 - Cart and wishlist state lives in `src/lib/store.tsx` (React context + localStorage) until server-backed carts arrive; prices must be re-validated on the server before checkout.
 - Shared storefront UI lives in `src/components/site/`; brand logos are CDN asset pointers in `src/assets/brand/`.
+- Decorative 3D scenes share materials, jewellery pieces and the lit canvas from `src/components/three/pieces.tsx`, and are lazy-loaded only when `useCan3D()` passes, so phones never download the 3D engine and both scenes stay visually consistent.
