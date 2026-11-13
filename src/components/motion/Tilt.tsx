@@ -9,7 +9,18 @@ const spring = { stiffness: 160, damping: 18, mass: 0.6 };
  * Perspective card: tilts toward the pointer, lifts, and exposes `--mx/--my` (0–1) for sheen.
  * Use <TiltLayer depth> children to move inner layers in parallax. Inert on touch / reduced motion.
  */
-export function Tilt({ max = 7, className, children }: { max?: number; className?: string; children: React.ReactNode }) {
+export function Tilt({
+  max = 7,
+  className,
+  surfaceClassName,
+  children,
+}: {
+  max?: number;
+  className?: string;
+  /** Classes for the moving surface itself, e.g. a custom shape so the hover shadow follows it. */
+  surfaceClassName?: string;
+  children: React.ReactNode;
+}) {
   const rich = useRichMotion();
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
@@ -24,7 +35,7 @@ export function Tilt({ max = 7, className, children }: { max?: number; className
       <motion.div
         ref={ref}
         data-tilt=""
-        className="tilt-surface relative h-full"
+        className={cn("tilt-surface relative h-full", surfaceClassName)}
         style={rich ? { rotateX: rx, rotateY: ry, y: lift, transformStyle: "preserve-3d" } : {}}
         onPointerMove={(e) => {
           if (!rich || !ref.current) return;

@@ -118,6 +118,9 @@
     radial-gradient(60% 70% at 72% 45%, oklch(0.36 0.05 255 / 85%) 0%, transparent 70%),
     radial-gradient(35% 40% at 80% 20%, oklch(0.74 0.086 82 / 14%) 0%, transparent 70%),
     linear-gradient(180deg, oklch(0.19 0.03 264.7) 0%, oklch(0.21 0.032 264.7) 60%, oklch(0.17 0.028 264.7) 100%);
+  --radius-arch: 50% 50% 1.75rem 1.75rem / 28% 28% 1.75rem 1.75rem;
+  --shadow-arch: 0 1px 0 oklch(0.74 0.086 82 / 30%), 0 26px 44px -26px oklch(0.21 0.032 264.7 / 50%);
+  --gradient-arch-floor: radial-gradient(closest-side, oklch(0.21 0.032 264.7 / 38%), transparent);
   --gradient-cursor: radial-gradient(circle, oklch(0.859 0.053 82.2 / 16%) 0%, oklch(0.74 0.086 82 / 6%) 35%, transparent 70%);
 
   --chart-1: var(--gold);
@@ -235,6 +238,27 @@
   mix-blend-mode: soft-light;
 }
 
+/* Arch-shaped card: elliptical crown, softly rounded base */
+@utility arch {
+  border-radius: var(--radius-arch);
+}
+
+@utility shadow-arch {
+  box-shadow: var(--shadow-arch);
+}
+
+@utility arch-floor {
+  background: var(--gradient-arch-floor);
+  filter: blur(6px);
+}
+
+@utility arch-bezel {
+  border: 1px solid oklch(0.859 0.053 82.2 / 38%);
+  .group:hover & {
+    border-color: oklch(0.859 0.053 82.2 / 75%);
+  }
+}
+
 @utility cursor-glow {
   width: 520px;
   height: 520px;
@@ -319,6 +343,17 @@
     transition:
       transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.7s ease;
+  }
+  .arch-zoom {
+    transform: scale(1.02);
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .arch-zoom,
+  .group:focus-visible .arch-zoom {
+    transform: scale(1.1);
+  }
+  [data-tilt]:hover .arch-zoom {
+    transform: scale(1.1) translate(calc((50% - var(--mx, 50%)) * 0.05), calc((50% - var(--my, 50%)) * 0.05));
   }
   [data-tilt]:hover .tilt-parallax {
     transform: scale(1.07) translate(calc((50% - var(--mx, 50%)) * 0.06), calc((50% - var(--my, 50%)) * 0.06));
