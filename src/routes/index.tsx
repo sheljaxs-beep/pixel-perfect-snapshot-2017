@@ -117,31 +117,51 @@ function ShopByCategory() {
       <Reveal>
         <SectionHeading eyebrow="Shop by category" title="Discover Your Style" />
       </Reveal>
-      <div className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0">
+      <div className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0 lg:gap-7">
         {categories.map((c, i) => (
           <Link
             key={c.slug}
             to="/shop/$category"
             params={{ category: c.slug }}
-            className="group relative block w-[68%] shrink-0 snap-start py-2 sm:w-[42%] md:w-auto"
+            className="group relative block w-[68%] shrink-0 snap-start pt-3 pb-10 outline-none sm:w-[42%] md:w-auto"
           >
             <Reveal delay={i * 0.08}>
-            <Tilt max={6}>
-            <div className="relative overflow-hidden">
-            <div className="aspect-[4/5] overflow-hidden">
-              <img src={c.image} alt={`${c.name} by STEILZA`} width={832} height={1024} loading="lazy" className="tilt-parallax h-full w-full object-cover" />
-            </div>
-            <div className="veil-bottom absolute inset-0" />
-            <TiltSheen />
-            <div className="absolute inset-x-0 bottom-0 p-5 text-center transition-transform duration-500 group-hover:-translate-y-1">
-              <p className="text-[10px] tracking-[0.3em] text-gold-light">0{i + 1}</p>
-              <h3 className="mt-1 font-display text-2xl text-on-navy md:text-3xl">{c.name}</h3>
-              <p className="eyebrow mt-3 inline-flex items-center gap-2 text-[10px] text-gold opacity-80 transition-opacity group-hover:opacity-100">
-                Explore <ArrowRight className="size-3" />
-              </p>
-            </div>
-            </div>
-            </Tilt>
+              <div className="relative">
+                {/* Soft pool of shadow beneath the arch for a grounded, dimensional feel */}
+                <span
+                  aria-hidden
+                  className="arch-floor pointer-events-none absolute inset-x-[12%] -bottom-5 h-8 rounded-full transition-all duration-700 group-hover:inset-x-[18%] group-hover:opacity-60"
+                />
+                <Tilt max={6} surfaceClassName="arch shadow-arch outline-offset-4 outline-gold group-focus-visible:outline-2">
+                  <div className="arch relative isolate overflow-hidden bg-navy">
+                    <div className="aspect-[4/5] overflow-hidden">
+                      <img
+                        src={c.image}
+                        alt={`${c.name} by STEILZA`}
+                        width={832}
+                        height={1024}
+                        loading="lazy"
+                        className="arch-zoom h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="veil-bottom absolute inset-0" />
+                    <TiltSheen />
+                    {/* Inner champagne hairline that traces the arch like a jewellery bezel */}
+                    <span
+                      aria-hidden
+                      className="arch arch-bezel pointer-events-none absolute inset-2 transition-colors duration-500 md:inset-2.5"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 px-4 pt-5 pb-7 text-center transition-transform duration-500 group-hover:-translate-y-1.5">
+                      <p className="text-[10px] tracking-[0.3em] text-gold-light">0{i + 1}</p>
+                      <h3 className="mt-1 font-display text-2xl text-on-navy md:text-[1.7rem] lg:text-3xl">{c.name}</h3>
+                      <span aria-hidden className="mx-auto mt-3 block h-px w-6 bg-gold/70 transition-all duration-500 group-hover:w-12" />
+                      <p className="eyebrow mt-3 inline-flex items-center gap-2 text-[10px] text-gold opacity-80 transition-opacity group-hover:opacity-100">
+                        Explore <ArrowRight className="size-3 transition-transform duration-500 group-hover:translate-x-1" />
+                      </p>
+                    </div>
+                  </div>
+                </Tilt>
+              </div>
             </Reveal>
           </Link>
         ))}
