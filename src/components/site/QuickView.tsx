@@ -20,7 +20,7 @@ export function QuickView({ product, open, onOpenChange }: { product: Product; o
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto rounded-none p-0 sm:rounded-none">
+      <DialogContent className="max-h-[92vh] max-w-4xl overflow-y-auto p-0">
         <div className="grid md:grid-cols-[1.1fr_1fr]">
           <div className="bg-card p-4 md:p-6">
             <ProductGallery images={product.images} alt={product.name} compact />

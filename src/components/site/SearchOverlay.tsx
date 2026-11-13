@@ -16,11 +16,11 @@ export function SearchOverlay({ open, onOpenChange }: { open: boolean; onOpenCha
     <Dialog.Root open={open} onOpenChange={(o) => (o ? onOpenChange(true) : close())}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-primary/60 backdrop-blur-[2px] data-[state=open]:animate-in data-[state=open]:fade-in-0" />
-        <Dialog.Content className="fixed inset-x-0 top-0 z-50 max-h-[85vh] overflow-y-auto bg-background shadow-lift data-[state=open]:animate-in data-[state=open]:slide-in-from-top">
+        <Dialog.Content className="fixed inset-x-0 top-0 z-50 max-h-[85vh] overflow-y-auto rounded-b-xl bg-background shadow-lift data-[state=open]:animate-in data-[state=open]:slide-in-from-top">
           <Dialog.Title className="sr-only">Search STEILZA</Dialog.Title>
           <Dialog.Description className="sr-only">Search products by name, colour or collection</Dialog.Description>
           <div className="container-lux py-8">
-            <div className="flex items-center gap-4 border-b border-primary pb-4">
+            <div className="flex items-center gap-4 rounded-md border border-input bg-card px-5 py-3 shadow-card transition-colors focus-within:border-gold">
               <Search className="size-5 shrink-0 text-gold" />
               <input
                 autoFocus
@@ -45,7 +45,7 @@ export function SearchOverlay({ open, onOpenChange }: { open: boolean; onOpenCha
                       to="/shop/$category"
                       params={{ category: c.slug }}
                       onClick={close}
-                      className="eyebrow border border-border px-4 py-2 text-primary transition-colors hover:border-gold hover:text-gold"
+                      className="eyebrow rounded-sm border border-border px-4 py-2 text-primary transition-colors hover:border-gold hover:text-gold"
                     >
                       {c.name}
                     </Link>
@@ -66,7 +66,7 @@ export function SearchOverlay({ open, onOpenChange }: { open: boolean; onOpenCha
                       onClick={close}
                       className="group flex items-center gap-4"
                     >
-                      <img src={p.images[0]} alt="" width={80} height={80} loading="lazy" className="size-20 shrink-0 bg-card object-cover" />
+                      <img src={p.images[0]} alt="" width={80} height={80} loading="lazy" className="size-20 shrink-0 rounded-sm bg-card object-cover" />
                       <div className="min-w-0">
                         <p className="truncate font-display text-lg text-primary group-hover:text-gold">{p.name}</p>
                         <p className="text-sm text-muted-foreground">{formatINR(effectivePrice(p))}</p>

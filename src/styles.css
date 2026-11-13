@@ -270,6 +270,35 @@
   }
 }
 
+/* Asymmetric pebble curve for feature images: generous on two corners, gentle on the others */
+@utility organic {
+  border-radius: 2.75rem 1.25rem 2.75rem 1.25rem;
+}
+
+/* Softer arch for tall banners and editorial photos */
+@utility arch-soft {
+  border-radius: 48% 48% 1.75rem 1.75rem / 20% 20% 1.75rem 1.75rem;
+}
+
+/* Full-width feature bands with flowing curved edges */
+@utility curve-top {
+  border-top-left-radius: 2rem;
+  border-top-right-radius: 2rem;
+  @media (width >= 48rem) {
+    border-top-left-radius: 3.5rem;
+    border-top-right-radius: 3.5rem;
+  }
+}
+
+@utility curve-bottom {
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+  @media (width >= 48rem) {
+    border-bottom-left-radius: 3.5rem;
+    border-bottom-right-radius: 3.5rem;
+  }
+}
+
 /* Arch-shaped card: elliptical crown, softly rounded base */
 @utility arch {
   border-radius: var(--radius-arch);

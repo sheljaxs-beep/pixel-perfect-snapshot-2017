@@ -29,11 +29,11 @@ function Account() {
           Soon you'll be able to sign in to track orders, save delivery addresses and keep your wishlist across devices. Guest checkout will also be available.
         </p>
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          <Link to="/wishlist" className="flex items-center gap-4 border border-border bg-card p-6 text-left hover:border-gold">
+          <Link to="/wishlist" className="flex items-center gap-4 rounded-lg border border-border bg-card p-6 text-left shadow-card transition-colors hover:border-gold">
             <Heart className="size-5 text-gold" strokeWidth={1.5} />
             <span><span className="block font-display text-xl">Wishlist</span><span className="text-sm text-muted-foreground">Saved on this device</span></span>
           </Link>
-          <Link to="/help/$page" params={{ page: "order-tracking" }} className="flex items-center gap-4 border border-border bg-card p-6 text-left hover:border-gold">
+          <Link to="/help/$page" params={{ page: "order-tracking" }} className="flex items-center gap-4 rounded-lg border border-border bg-card p-6 text-left shadow-card transition-colors hover:border-gold">
             <Package className="size-5 text-gold" strokeWidth={1.5} />
             <span><span className="block font-display text-xl">Order tracking</span><span className="text-sm text-muted-foreground">How tracking will work</span></span>
           </Link>

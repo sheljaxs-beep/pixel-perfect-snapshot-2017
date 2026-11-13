@@ -165,7 +165,7 @@ function ProductPage() {
             </Button>
           )}
 
-          <ul className="mt-8 grid grid-cols-3 gap-2 border-y border-border py-5 text-center text-xs text-muted-foreground">
+          <ul className="mt-8 grid grid-cols-3 gap-2 rounded-lg border border-border bg-card px-3 py-5 text-center shadow-card text-xs text-muted-foreground">
             <li className="flex flex-col items-center gap-2"><Package className="size-4 text-gold" strokeWidth={1.5} />Gift-ready packaging</li>
             <li className="flex flex-col items-center gap-2"><Truck className="size-4 text-gold" strokeWidth={1.5} />Ships across India</li>
             <li className="flex flex-col items-center gap-2"><RefreshCcw className="size-4 text-gold" strokeWidth={1.5} />Easy returns</li>
@@ -206,7 +206,7 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="border-t border-border bg-card py-20">
+      <section className="curve-top curve-bottom bg-card py-20">
         <div className="container-lux">
           <SectionHeading eyebrow="Customer reviews" title="What Customers Say" />
           <div className="mx-auto mt-10 max-w-lg text-center">

@@ -15,7 +15,7 @@ export function PageHero({
   crumbs?: { label: string }[];
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
+    <section className="curve-bottom relative isolate overflow-hidden bg-navy">
       {image && (
         <>
           <img src={image} alt="" aria-hidden width={1600} height={600} className="absolute inset-0 -z-10 h-full w-full object-cover opacity-45" />

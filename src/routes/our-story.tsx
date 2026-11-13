@@ -60,7 +60,7 @@ function StoryHero() {
   const live = show3D && ready;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
+    <section className="curve-bottom relative isolate overflow-hidden bg-navy">
       <div className="hero-atmosphere absolute inset-0 -z-20" />
       <Parallax offset={50} className={cn("absolute inset-x-0 -top-[12%] -z-10 h-[124%] transition-opacity duration-1000", live && "opacity-0")}>
         <img
@@ -127,20 +127,20 @@ function Intro() {
         </div>
         <div className="relative mr-4 mb-6 md:mr-6">
           <Parallax offset={-16} className="pointer-events-none absolute -top-5 -left-5 hidden h-[calc(100%-1.5rem)] w-[calc(50%-0.25rem)] md:block">
-            <div className="h-full w-full border border-gold/70" />
+            <div className="arch-soft h-full w-full border border-gold/70" />
           </Parallax>
           <div className="relative grid grid-cols-2 gap-4">
             <Parallax offset={18}>
-              <Tilt>
-                <RevealImage className="relative aspect-[3/4] overflow-hidden bg-card shadow-lift">
+              <Tilt surfaceClassName="arch-soft">
+                <RevealImage className="arch-soft relative isolate aspect-[3/4] overflow-hidden bg-card shadow-lift">
                   <img src={imageOf("botanical-bloom-earrings")} alt="Botanical Bloom Earrings" width={600} height={800} loading="lazy" className="tilt-parallax h-full w-full object-cover" />
                   <TiltSheen />
                 </RevealImage>
               </Tilt>
             </Parallax>
             <Parallax offset={56} className="mt-12">
-              <Tilt>
-                <RevealImage delay={0.15} className="relative aspect-[3/4] overflow-hidden bg-card shadow-lift">
+              <Tilt surfaceClassName="arch-soft">
+                <RevealImage delay={0.15} className="arch-soft relative isolate aspect-[3/4] overflow-hidden bg-card shadow-lift">
                   <img src={imageOf("ocean-whisper-pendant")} alt="Ocean Whisper Pendant" width={600} height={800} loading="lazy" className="tilt-parallax h-full w-full object-cover" />
                   <TiltSheen />
                 </RevealImage>
@@ -155,7 +155,7 @@ function Intro() {
 
 function Process() {
   return (
-    <section className="relative isolate overflow-hidden bg-navy py-24 md:py-32">
+    <section className="curve-top curve-bottom relative isolate overflow-hidden bg-navy py-24 md:py-32">
       <div className="hero-atmosphere pointer-events-none absolute inset-0 -z-10 opacity-70" />
       <div className="container-lux">
         <Reveal>
@@ -164,7 +164,7 @@ function Process() {
         <Reveal delay={0.1}>
           <h2 className="display-lg mt-4 text-center text-on-navy">From Imagination to Heirloom</h2>
         </Reveal>
-        <div className="mt-16 grid gap-px bg-navy-line sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-navy-line bg-navy-line sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <div key={s.n} className="group relative overflow-hidden bg-navy p-10 transition-colors duration-700 hover:bg-navy-deep">
               <motion.span
@@ -193,14 +193,14 @@ function Closing() {
     <section className="relative overflow-hidden">
       <Parallax offset={70} className="pointer-events-none absolute top-20 left-[6%] hidden w-40 lg:block xl:w-48">
         <Reveal delay={0.2} y={40}>
-          <div className="shadow-float aspect-[3/4] -rotate-6 overflow-hidden border-4 border-card bg-card">
+          <div className="shadow-float aspect-[3/4] -rotate-6 overflow-hidden rounded-lg border-4 border-card bg-card">
             <img src={imageOf("pink-blossom-earrings")} alt="" aria-hidden width={400} height={530} loading="lazy" className="h-full w-full object-cover" />
           </div>
         </Reveal>
       </Parallax>
       <Parallax offset={-50} className="pointer-events-none absolute right-[6%] bottom-24 hidden w-44 lg:block xl:w-52">
         <Reveal delay={0.35} y={40}>
-          <div className="shadow-float aspect-square rotate-6 overflow-hidden border-4 border-card bg-card">
+          <div className="shadow-float aspect-square rotate-6 overflow-hidden rounded-lg border-4 border-card bg-card">
             <img src={imageOf("golden-aura-necklace")} alt="" aria-hidden width={400} height={400} loading="lazy" className="h-full w-full object-cover" />
           </div>
         </Reveal>
@@ -208,8 +208,8 @@ function Closing() {
 
       <div className="container-lux relative flex flex-col items-center py-24 text-center md:py-32">
         <Reveal>
-          <Tilt max={9}>
-            <div className="relative overflow-hidden bg-navy p-10">
+          <Tilt max={9} surfaceClassName="rounded-xl">
+            <div className="relative isolate overflow-hidden rounded-xl bg-navy p-10">
               <FullLogo className="w-48" />
               <TiltSheen />
             </div>

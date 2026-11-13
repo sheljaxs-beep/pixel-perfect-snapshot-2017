@@ -91,7 +91,7 @@ export function Header() {
         {/* Desktop mega menu */}
         <div
           className={cn(
-            "absolute inset-x-0 top-full hidden border-t border-navy-line bg-navy transition-all duration-300 xl:block",
+            "absolute inset-x-0 top-full hidden rounded-b-xl border-t border-navy-line bg-navy shadow-lift transition-all duration-300 xl:block",
             mega ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
           )}
         >
@@ -129,7 +129,7 @@ export function Header() {
               </div>
               {featured && (
                 <Link to="/product/$slug" params={{ slug: featured.slug }} onClick={() => setMega(null)} className="group block">
-                  <div className="aspect-[4/3] overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden rounded-lg">
                     <img src={featured.images[0]} alt={featured.name} width={320} height={240} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="eyebrow mt-4 text-gold">Just arrived</p>
@@ -142,7 +142,7 @@ export function Header() {
             <div className="container-lux grid grid-cols-6 gap-5 py-10">
               {collections.map((c) => (
                 <Link key={c.slug} to="/collections/$slug" params={{ slug: c.slug }} onClick={() => setMega(null)} className="group block">
-                  <div className="aspect-square overflow-hidden">
+                  <div className="aspect-square overflow-hidden rounded-lg">
                     <img src={c.image} alt={c.name} width={220} height={220} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <p className="mt-3 font-display text-lg text-on-navy group-hover:text-gold">{c.name}</p>

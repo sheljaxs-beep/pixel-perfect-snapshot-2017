@@ -64,7 +64,7 @@ export function ProductListing({
             Sort by
           </label>
           <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-            <SelectTrigger id="sort" className="h-10 w-48 rounded-sm border-input bg-transparent">
+            <SelectTrigger id="sort" className="h-10 w-48 rounded-md border-input bg-transparent">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -90,7 +90,7 @@ export function ProductListing({
 
         <div>
           {results.length === 0 ? (
-            <div className="flex flex-col items-center justify-center border border-dashed border-border py-24 text-center">
+            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border py-24 text-center">
               <p className="font-display text-3xl text-primary">No pieces match these filters</p>
               <p className="mt-3 text-sm text-muted-foreground">Try removing a filter or two to see more of the collection.</p>
               <Button variant="outline-dark" className="mt-8" onClick={() => update(emptyFilters)}>
@@ -192,7 +192,7 @@ function FilterPanel({ filters, onChange, hide }: { filters: Filters; onChange: 
                 aria-pressed={on}
                 onClick={() => onChange({ ...filters, colours: toggle(filters.colours, c) })}
                 className={cn(
-                  "inline-flex cursor-pointer items-center gap-1 border px-3 py-1.5 text-xs transition-colors",
+                  "inline-flex cursor-pointer items-center gap-1 rounded-sm border px-3 py-1.5 text-xs transition-colors",
                   on ? "border-primary bg-primary text-primary-foreground" : "border-border text-foreground hover:border-gold",
                 )}
               >
@@ -223,7 +223,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 function CheckRow({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: () => void }) {
   return (
     <div className="flex items-center gap-3">
-      <Checkbox id={id} checked={checked} onCheckedChange={onChange} className="rounded-none border-input data-[state=checked]:border-primary data-[state=checked]:bg-primary" />
+      <Checkbox id={id} checked={checked} onCheckedChange={onChange} className="rounded-[4px] border-input data-[state=checked]:border-primary data-[state=checked]:bg-primary" />
       <label htmlFor={id} className="cursor-pointer text-sm text-foreground/85">
         {label}
       </label>

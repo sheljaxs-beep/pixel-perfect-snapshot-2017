@@ -18,7 +18,7 @@ export function ProductGallery({ images, alt, compact = false }: { images: strin
             aria-label={`Show image ${i + 1}`}
             aria-current={active === i}
             className={cn(
-              "aspect-square shrink-0 cursor-pointer overflow-hidden border bg-card transition-all duration-300",
+              "aspect-square shrink-0 cursor-pointer overflow-hidden rounded-sm border bg-card transition-all duration-300",
               compact ? "w-16" : "w-20",
               active === i ? "border-gold" : "border-transparent opacity-60 hover:opacity-100",
             )}
@@ -28,7 +28,7 @@ export function ProductGallery({ images, alt, compact = false }: { images: strin
         ))}
       </div>
       <div
-        className="shadow-card relative aspect-square flex-1 cursor-zoom-in overflow-hidden bg-card"
+        className=cn("shadow-card relative isolate aspect-square flex-1 cursor-zoom-in overflow-hidden bg-card", compact ? "rounded-lg" : "rounded-xl")
         onMouseMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
@@ -65,11 +65,11 @@ export function ProductGallery({ images, alt, compact = false }: { images: strin
         {images.length > 1 && (
           <div className="pointer-events-none absolute bottom-4 left-4 flex gap-1.5 md:hidden">
             {images.map((src, i) => (
-              <span key={src} className={cn("h-0.5 w-5 transition-colors", i === active ? "bg-gold" : "bg-background/70")} />
+              <span key={src} className={cn("h-0.5 w-5 rounded-full transition-colors", i === active ? "bg-gold" : "bg-background/70")} />
             ))}
           </div>
         )}
-        <p className="eyebrow pointer-events-none absolute right-4 bottom-4 hidden bg-background/85 px-3 py-1.5 text-[9px] text-primary md:block">
+        <p className="eyebrow pointer-events-none absolute right-4 bottom-4 hidden rounded-xs bg-background/85 px-3 py-1.5 text-[9px] text-primary md:block">
           Hover to zoom
         </p>
       </div>
