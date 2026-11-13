@@ -22,13 +22,13 @@ function Contact() {
     <>
       <PageHero eyebrow="We'd love to hear from you" title="Contact" crumbs={[{ label: "Contact" }]} />
       <section className="container-lux grid gap-6 py-20 md:grid-cols-2">
-        <a href={`mailto:${siteSettings.contactEmail}`} className="group border border-border bg-card p-10 hover:border-gold">
+        <a href={`mailto:${siteSettings.contactEmail}`} className="group rounded-xl border border-border bg-card p-10 shadow-card transition-colors hover:border-gold">
           <Mail className="size-6 text-gold" strokeWidth={1.25} />
           <p className="eyebrow mt-6 text-muted-foreground">Email</p>
           <p className="mt-2 font-display text-3xl group-hover:text-gold">{siteSettings.contactEmail}</p>
           <p className="mt-3 text-sm text-muted-foreground">For orders, gifting and custom requests.</p>
         </a>
-        <a href={siteSettings.social.instagram} target="_blank" rel="noreferrer" className="group border border-border bg-card p-10 hover:border-gold">
+        <a href={siteSettings.social.instagram} target="_blank" rel="noreferrer" className="group rounded-xl border border-border bg-card p-10 shadow-card transition-colors hover:border-gold">
           <Instagram className="size-6 text-gold" strokeWidth={1.25} />
           <p className="eyebrow mt-6 text-muted-foreground">Instagram</p>
           <p className="mt-2 font-display text-3xl group-hover:text-gold">@steilza</p>

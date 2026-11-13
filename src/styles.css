@@ -18,10 +18,13 @@
   --font-display: "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-sm: calc(var(--radius) - 1px);
+  /* Soft-luxury radius scale: small 8–10px · buttons/inputs 14px · cards 20px · large media 28–32px */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 32px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -75,7 +78,7 @@
 }
 
 :root {
-  --radius: 2px;
+  --radius: 14px;
 
   --navy: oklch(0.21 0.032 264.7);
   --navy-deep: oklch(0.26 0.045 260.5);
@@ -236,6 +239,64 @@
   opacity: 0;
   transition: opacity 0.5s ease;
   mix-blend-mode: soft-light;
+}
+
+/* Asymmetric pebble curve for feature images: generous on two corners, gentle on the others */
+@utility organic {
+  border-radius: 2.75rem 1.25rem 2.75rem 1.25rem;
+}
+
+/* Softer arch for tall banners and editorial photos */
+@utility arch-soft {
+  border-radius: 48% 48% 1.75rem 1.75rem / 20% 20% 1.75rem 1.75rem;
+}
+
+/* Full-width feature bands with flowing curved edges */
+@utility curve-top {
+  border-top-left-radius: 2rem;
+  border-top-right-radius: 2rem;
+  @media (width >= 48rem) {
+    border-top-left-radius: 3.5rem;
+    border-top-right-radius: 3.5rem;
+  }
+}
+
+@utility curve-bottom {
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+  @media (width >= 48rem) {
+    border-bottom-left-radius: 3.5rem;
+    border-bottom-right-radius: 3.5rem;
+  }
+}
+
+/* Asymmetric pebble curve for feature images: generous on two corners, gentle on the others */
+@utility organic {
+  border-radius: 2.75rem 1.25rem 2.75rem 1.25rem;
+}
+
+/* Softer arch for tall banners and editorial photos */
+@utility arch-soft {
+  border-radius: 48% 48% 1.75rem 1.75rem / 20% 20% 1.75rem 1.75rem;
+}
+
+/* Full-width feature bands with flowing curved edges */
+@utility curve-top {
+  border-top-left-radius: 2rem;
+  border-top-right-radius: 2rem;
+  @media (width >= 48rem) {
+    border-top-left-radius: 3.5rem;
+    border-top-right-radius: 3.5rem;
+  }
+}
+
+@utility curve-bottom {
+  border-bottom-left-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+  @media (width >= 48rem) {
+    border-bottom-left-radius: 3.5rem;
+    border-bottom-right-radius: 3.5rem;
+  }
 }
 
 /* Arch-shaped card: elliptical crown, softly rounded base */

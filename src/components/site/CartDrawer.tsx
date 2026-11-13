@@ -30,7 +30,7 @@ export function CartDrawer() {
             <ul className="flex-1 divide-y divide-border overflow-y-auto px-6">
               {cartItems.map(({ product, qty, lineTotal }) => (
                 <li key={product.slug} className="flex gap-4 py-5">
-                  <img src={product.images[0]} alt={product.name} width={88} height={88} className="size-22 shrink-0 bg-card object-cover" />
+                  <img src={product.images[0]} alt={product.name} width={88} height={88} className="size-22 shrink-0 rounded-sm bg-card object-cover" />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
                       <Link
@@ -58,7 +58,7 @@ export function CartDrawer() {
                 </li>
               ))}
             </ul>
-            <div className="space-y-4 border-t border-border bg-card px-6 py-6">
+            <div className="m-3 space-y-4 rounded-lg border border-border bg-card px-5 py-5 shadow-card">
               <div className="flex items-center justify-between">
                 <span className="eyebrow text-muted-foreground">Subtotal</span>
                 <span className="font-display text-2xl text-primary">{formatINR(subtotal)}</span>
@@ -87,7 +87,7 @@ export function QtyStepper({
   label: string;
 }) {
   return (
-    <div className="inline-flex items-center border border-input" role="group" aria-label={`Quantity for ${label}`}>
+    <div className="inline-flex items-center overflow-hidden rounded-md border border-input" role="group" aria-label={`Quantity for ${label}`}>
       <button
         type="button"
         aria-label="Decrease quantity"

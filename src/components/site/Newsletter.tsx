@@ -32,7 +32,7 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
       }}
       className="w-full"
     >
-      <div className={cn("flex border-b", dark ? "border-gold/60" : "border-primary")}>
+      <div className={cn("flex items-center gap-2 rounded-md border p-1.5 pl-4 transition-colors", dark ? "border-navy-line bg-navy-deep/60 focus-within:border-gold/60" : "border-input bg-card shadow-card focus-within:border-gold")}>
         <label htmlFor={`nl-${tone}`} className="sr-only">
           Email address
         </label>
@@ -45,11 +45,11 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
           aria-invalid={!!error}
           aria-describedby={error ? `nl-${tone}-err` : undefined}
           className={cn(
-            "min-w-0 flex-1 bg-transparent py-3 text-sm outline-none",
+            "min-w-0 flex-1 bg-transparent py-2.5 text-sm outline-none",
             dark ? "text-on-navy placeholder:text-on-navy-muted" : "text-primary placeholder:text-muted-foreground",
           )}
         />
-        <button type="submit" className={cn("eyebrow cursor-pointer px-2 transition-colors", dark ? "text-gold hover:text-gold-light" : "text-primary hover:text-gold")}>
+        <button type="submit" className={cn("eyebrow h-10 shrink-0 cursor-pointer rounded-sm px-4 transition-colors sm:px-5", dark ? "bg-gold text-navy hover:bg-gold-light" : "bg-primary text-primary-foreground hover:bg-navy-deep")}>
           Subscribe
         </button>
       </div>

@@ -41,7 +41,7 @@ function Cart() {
             <ul className="divide-y divide-border border-y border-border">
               {cartItems.map(({ product, qty, lineTotal }) => (
                 <li key={product.slug} className="grid grid-cols-[96px_minmax(0,1fr)] gap-5 py-6 sm:grid-cols-[120px_minmax(0,1fr)_auto]">
-                  <img src={product.images[0]} alt={product.name} width={120} height={120} className="aspect-square w-full bg-card object-cover" />
+                  <img src={product.images[0]} alt={product.name} width={120} height={120} className="aspect-square w-full rounded-md bg-card object-cover" />
                   <div className="min-w-0">
                     <Link to="/product/$slug" params={{ slug: product.slug }} className="font-display text-2xl text-primary hover:text-gold">
                       {product.name}
@@ -58,7 +58,7 @@ function Cart() {
                 </li>
               ))}
             </ul>
-            <aside className="h-fit bg-card p-8 shadow-card">
+            <aside className="h-fit rounded-xl border border-border bg-card p-8 shadow-card">
               <h2 className="font-display text-2xl">Order summary</h2>
               <dl className="mt-6 space-y-3 text-sm">
                 <div className="flex justify-between"><dt className="text-muted-foreground">Items ({cartCount})</dt><dd>{formatINR(subtotal)}</dd></div>

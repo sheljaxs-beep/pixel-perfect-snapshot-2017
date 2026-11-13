@@ -26,7 +26,7 @@ function Collections() {
           const count = products.filter((p) => p.collection === c.slug).length;
           return (
             <Link key={c.slug} to="/collections/$slug" params={{ slug: c.slug }} className={"group block " + (i % 2 === 1 ? "md:mt-24" : "")}>
-              <div className="aspect-[4/5] overflow-hidden bg-card">
+              <div className="arch-soft shadow-arch relative isolate aspect-[4/5] overflow-hidden bg-card">
                 <img src={c.image} alt={c.name} width={1024} height={1280} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
               </div>
               <p className="eyebrow mt-6 text-gold">

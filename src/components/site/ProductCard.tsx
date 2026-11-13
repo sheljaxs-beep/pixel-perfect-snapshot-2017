@@ -17,8 +17,8 @@ export function ProductCard({ product, priority = false }: { product: Product; p
 
   return (
     <article className="group relative flex flex-col">
-      <Tilt max={5}>
-      <div className="relative aspect-square overflow-hidden bg-card">
+      <Tilt max={5} surfaceClassName="rounded-lg">
+      <div className="relative isolate aspect-square overflow-hidden rounded-lg bg-card">
         <Link to="/product/$slug" params={{ slug: product.slug }} aria-label={product.name} className="block h-full">
           <img
             src={product.images[0]}
@@ -73,7 +73,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
                 addToCart(product.slug);
                 setCartOpen(true);
               }}
-              className="eyebrow flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 bg-primary px-2 text-primary-foreground transition-colors hover:bg-navy-deep"
+              className="eyebrow flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-2 text-primary-foreground transition-colors hover:bg-navy-deep"
             >
               <Plus className="size-3.5 shrink-0" /> <span className="truncate">Add to bag</span>
             </button>
@@ -82,7 +82,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
             onClick={() => setQuick(true)}
             aria-label={`Quick view ${product.name}`}
             title="Quick view"
-            className="ml-auto grid size-11 shrink-0 cursor-pointer place-items-center bg-card/95 text-primary transition-colors hover:text-gold"
+            className="ml-auto grid size-11 shrink-0 cursor-pointer place-items-center rounded-md bg-card/95 text-primary transition-colors hover:text-gold"
           >
             <Eye className="size-4" strokeWidth={1.5} />
           </button>
@@ -109,7 +109,7 @@ function Badge({ tone, children }: { tone: "gold" | "navy" | "ivory" | "muted"; 
   return (
     <span
       className={cn(
-        "eyebrow px-2.5 py-1 text-[9px]",
+        "eyebrow rounded-xs px-2.5 py-1 text-[9px]",
         tone === "gold" && "bg-gold text-navy",
         tone === "navy" && "bg-primary text-primary-foreground",
         tone === "ivory" && "bg-background text-primary",
@@ -124,9 +124,9 @@ function Badge({ tone, children }: { tone: "gold" | "navy" | "ivory" | "muted"; 
 export function ProductCardSkeleton() {
   return (
     <div className="animate-pulse">
-      <div className="aspect-square bg-muted" />
-      <div className="mx-auto mt-4 h-5 w-2/3 bg-muted" />
-      <div className="mx-auto mt-2 h-4 w-1/3 bg-muted" />
+      <div className="aspect-square rounded-lg bg-muted" />
+      <div className="mx-auto mt-4 h-5 w-2/3 rounded-xs bg-muted" />
+      <div className="mx-auto mt-2 h-4 w-1/3 rounded-xs bg-muted" />
     </div>
   );
 }

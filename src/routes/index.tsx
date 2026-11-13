@@ -60,7 +60,7 @@ function Hero() {
   const live = show3D && ready;
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
+    <section className="curve-bottom relative isolate overflow-hidden bg-navy">
       <div className="hero-atmosphere absolute inset-0 -z-20" />
       <img
         src={images.heroModel}
@@ -197,7 +197,7 @@ function NewArrivals() {
 
 function SignatureCollections() {
   return (
-    <section className="bg-navy py-24 md:py-32">
+    <section className="curve-bottom bg-navy py-24 md:py-32">
       <div className="container-lux">
         <Reveal>
           <SectionHeading
@@ -214,7 +214,7 @@ function SignatureCollections() {
               to="/collections/$slug"
               params={{ slug: c.slug }}
               className={
-                "group relative block overflow-hidden " +
+                "group relative isolate block overflow-hidden rounded-xl " +
                 (i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : i === 5 ? "col-span-2 aspect-[2/1] md:col-span-1 md:aspect-auto" : "aspect-square md:aspect-auto")
               }
             >
@@ -224,7 +224,7 @@ function SignatureCollections() {
                 </Parallax>
               </RevealImage>
               <div className="veil-bottom absolute inset-0 opacity-90" />
-              <span aria-hidden className="pointer-events-none absolute inset-3 border border-gold/0 transition-colors duration-700 group-hover:border-gold/50" />
+              <span aria-hidden className="pointer-events-none absolute inset-3 rounded-[1.1rem] border border-gold/0 transition-colors duration-700 group-hover:border-gold/50" />
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
                 <h3 className={"font-display text-on-navy " + (i === 0 ? "text-3xl md:text-5xl" : "text-xl md:text-2xl")}>{c.name}</h3>
                 <p className={"mt-2 max-w-sm text-sm text-on-navy-muted " + (i === 0 ? "block" : "hidden lg:block")}>{c.description}</p>
@@ -265,27 +265,27 @@ function Bestsellers() {
 
 function BrandStory() {
   return (
-    <section className="overflow-hidden bg-secondary">
+    <section className="curve-top curve-bottom overflow-hidden bg-secondary">
       <div className="container-lux grid items-center gap-16 py-24 md:grid-cols-2 md:gap-20 md:py-32">
         <div className="relative mr-6 mb-10 md:mr-10">
           <Parallax offset={-18} className="absolute -top-5 -left-5 hidden h-full w-full md:block">
-            <div className="h-full w-full border border-gold" />
+            <div className="organic h-full w-full border border-gold" />
           </Parallax>
-          <RevealImage className="relative aspect-[4/5] overflow-hidden">
+          <RevealImage className="organic relative isolate aspect-[4/5] overflow-hidden">
             <Parallax offset={30} className="absolute inset-x-0 -top-[8%] h-[116%]">
               <img src={images.storyArtisan} alt="An artisan placing a pressed flower into a resin mould" width={1024} height={1280} loading="lazy" className="h-full w-full object-cover" />
             </Parallax>
           </RevealImage>
           <Parallax offset={60} className="absolute -right-6 -bottom-10 w-[42%] md:-right-10">
             <Reveal delay={0.3} y={40}>
-              <div className="shadow-float aspect-square overflow-hidden border-4 border-background bg-card">
+              <div className="shadow-float aspect-square overflow-hidden rounded-lg border-4 border-background bg-card">
                 <img src={imageOf("ocean-whisper-pendant")} alt="Ocean Whisper resin pendant" width={600} height={600} loading="lazy" className="h-full w-full object-cover" />
               </div>
             </Reveal>
           </Parallax>
           <Parallax offset={90} className="absolute top-8 -left-4 hidden w-[24%] lg:block">
             <Reveal delay={0.45} y={40}>
-              <div className="shadow-float aspect-[3/4] overflow-hidden border-4 border-background bg-card">
+              <div className="shadow-float aspect-[3/4] overflow-hidden rounded-lg border-4 border-background bg-card">
                 <img src={imageOf("pink-blossom-earrings")} alt="Pink Blossom resin earrings" width={400} height={530} loading="lazy" className="h-full w-full object-cover" />
               </div>
             </Reveal>
@@ -330,7 +330,7 @@ function WhySteilza() {
       <Reveal>
         <SectionHeading eyebrow="Why STEILZA" title="Art, Made to Be Worn" />
       </Reveal>
-      <div className="mt-16 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {pillars.map(({ icon: Icon, title, body }, i) => (
           <Reveal key={title} delay={i * 0.08} className="bg-background px-8 py-12 text-center">
             <Icon className="mx-auto size-8 text-gold" strokeWidth={1} />
@@ -361,7 +361,7 @@ function Gifting() {
           {occasions.map(({ icon: Icon, title, note, slug, image }, i) => (
             <Reveal key={title} delay={i * 0.08}>
             <Link to="/collections/$slug" params={{ slug }} className="group block">
-              <div className="relative aspect-[3/4] overflow-hidden">
+              <div className="relative isolate aspect-[3/4] overflow-hidden rounded-xl">
                 <img src={image} alt={`${title} gift idea`} width={600} height={800} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
                 <span className="absolute top-4 left-4 grid size-10 place-items-center rounded-full bg-background/90 text-gold">
                   <Icon className="size-4" strokeWidth={1.5} />
@@ -380,7 +380,7 @@ function Gifting() {
 
 function Testimonials() {
   return (
-    <section className="bg-navy py-24 text-on-navy md:py-32">
+    <section className="curve-bottom bg-navy py-24 text-on-navy md:py-32">
       <div className="container-lux">
         <SectionHeading eyebrow="Kind words" title="Loved by Our Community" tone="dark" />
         <p className="mt-4 text-center text-xs text-on-navy-muted">Demo reviews for preview only — verified customer reviews appear here once the store is live.</p>
@@ -388,7 +388,7 @@ function Testimonials() {
           <CarouselContent className="-ml-6">
             {demoTestimonials.map((t) => (
               <CarouselItem key={t.name} className="pl-6 md:basis-1/2">
-                <figure className="flex h-full flex-col border border-navy-line p-8 md:p-10">
+                <figure className="flex h-full flex-col rounded-xl border border-navy-line bg-navy-deep/30 p-8 md:p-10">
                   <Quote className="size-6 text-gold" strokeWidth={1} />
                   <blockquote className="mt-6 flex-1 font-display text-2xl leading-snug italic">“{t.quote}”</blockquote>
                   <figcaption className="eyebrow mt-8 text-gold-light">
@@ -416,7 +416,7 @@ function InstagramGallery() {
         <SectionHeading eyebrow="@steilza" title="The World of STEILZA" />
         <div className="mt-14 grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3">
           {shots.map((p) => (
-            <a key={p.slug} href={siteSettings.social.instagram} target="_blank" rel="noreferrer" className="group relative block aspect-square overflow-hidden" aria-label={`${p.name} on Instagram`}>
+            <a key={p.slug} href={siteSettings.social.instagram} target="_blank" rel="noreferrer" className="group relative isolate block aspect-square overflow-hidden rounded-md" aria-label={`${p.name} on Instagram`}>
               <img src={p.images[0]} alt="" width={400} height={400} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
               <span className="absolute inset-0 grid place-items-center bg-primary/0 text-on-navy opacity-0 transition-all duration-300 group-hover:bg-primary/40 group-hover:opacity-100">
                 <Instagram className="size-6" strokeWidth={1.5} />
@@ -436,7 +436,7 @@ function InstagramGallery() {
 
 function NewsletterBand() {
   return (
-    <section className="bg-secondary py-20 md:py-28">
+    <section className="curve-top bg-secondary py-20 md:py-28">
       <div className="container-lux max-w-2xl text-center">
         <p className="eyebrow text-gold">Newsletter</p>
         <h2 className="display-lg mt-4">Stay Inspired.</h2>
