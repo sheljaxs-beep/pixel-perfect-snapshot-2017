@@ -95,7 +95,7 @@ function ProductPage() {
       <section className="container-lux grid gap-10 py-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-14">
         <ProductGallery images={p.images} alt={p.name} />
 
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           {collection && (
             <Link to="/collections/$slug" params={{ slug: collection.slug }} className="eyebrow text-gold hover:text-primary">
               {collection.name}

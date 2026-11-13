@@ -9,7 +9,7 @@ export function ProductGallery({ images, alt, compact = false }: { images: strin
   const go = (i: number) => setActive((i + images.length) % images.length);
 
   return (
-    <div className={cn("flex flex-col-reverse gap-4", !compact && "md:flex-row")}>
+    <div className={cn("flex min-w-0 flex-col-reverse gap-4", !compact && "md:flex-row")}>
       <div className={cn("no-scrollbar flex gap-3 overflow-x-auto", !compact && "md:w-20 md:flex-col")}>
         {images.map((src, i) => (
           <button
