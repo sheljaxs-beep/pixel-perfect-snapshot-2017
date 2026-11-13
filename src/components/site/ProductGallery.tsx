@@ -28,7 +28,7 @@ export function ProductGallery({ images, alt, compact = false }: { images: strin
         ))}
       </div>
       <div
-        className=cn("shadow-card relative isolate aspect-square flex-1 cursor-zoom-in overflow-hidden bg-card", compact ? "rounded-lg" : "rounded-xl")
+        className={cn("shadow-card relative isolate aspect-square flex-1 cursor-zoom-in overflow-hidden bg-card", compact ? "rounded-lg" : "rounded-xl")}
         onMouseMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });

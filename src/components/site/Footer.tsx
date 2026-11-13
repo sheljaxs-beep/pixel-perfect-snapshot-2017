@@ -15,7 +15,7 @@ export function Footer() {
           <FullLogo className="w-44" />
           <p className="eyebrow mt-8 text-gold">Artistry you can wear.</p>
           <div className="mt-8 rounded-xl border border-navy-line bg-navy-deep/40 p-6">
-          <p className="font-display text-2xl">Join the STEILZA circle</p>
+            <p className="font-display text-2xl">Join the STEILZA circle</p>
           <p className="mt-2 text-sm text-on-navy-muted">New collections, studio stories and gifting ideas — never spam.</p>
           <div className="mt-5">
             <NewsletterForm tone="dark" />
