@@ -22,8 +22,8 @@ export function Reveal({ delay = 0, y = 28, className, children, ...rest }: HTML
 export function RevealImage({ className, delay = 0, children }: { className?: string; delay?: number; children: React.ReactNode }) {
   return (
     <motion.div
-      initial={{ clipPath: "inset(12% 12% 12% 12%)", opacity: 0.4 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+      initial={{ clipPath: "inset(12% 12% 12% 12% round 28px)", opacity: 0.4 }}
+      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 0px)", opacity: 1 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 1.3, ease, delay }}
       className={className}
