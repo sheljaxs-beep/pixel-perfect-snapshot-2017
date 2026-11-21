@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="bg-navy text-on-navy">
       <div className="container-lux grid gap-14 py-20 lg:grid-cols-[1.2fr_2fr]">
-        <div className="max-w-sm">
+        <div className="min-w-0 max-w-sm">
           <FullLogo className="w-44" />
           <p className="eyebrow mt-8 text-gold">Artistry you can wear.</p>
           <div className="mt-8 rounded-xl border border-navy-line bg-navy-deep/40 p-6">
@@ -23,7 +23,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        <div className="grid min-w-0 grid-cols-2 gap-10 sm:grid-cols-4">
           <FooterCol title="STEILZA">
             <Link to="/our-story" className={linkCls}>About Us</Link>
             <Link to="/our-story" className={linkCls}>Our Story</Link>

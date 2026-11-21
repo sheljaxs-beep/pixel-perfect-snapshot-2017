@@ -69,10 +69,10 @@ function Cart() {
                 <span className="eyebrow">Subtotal</span>
                 <span className="font-display text-3xl text-primary">{formatINR(subtotal)}</span>
               </div>
-              <Button variant="navy" size="lg" className="mt-8 w-full" disabled>
-                Checkout opens soon
+              <Button variant="navy" size="lg" className="mt-8 w-full" asChild>
+                <Link to="/checkout">Continue to checkout</Link>
               </Button>
-              <p className="mt-3 text-center text-xs text-muted-foreground">Secure checkout with UPI, cards and more is being set up. Prices shown are demo prices.</p>
+              <p className="mt-3 text-center text-xs text-muted-foreground">Preview checkout. Prices shown are demo prices; payment is not available yet.</p>
             </aside>
           </div>
         )}
