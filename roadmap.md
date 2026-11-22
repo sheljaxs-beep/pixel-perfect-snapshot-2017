@@ -8,6 +8,6 @@
 - [x] Phase 1d — Soft-rounded design system across every page (radius scale, curved feature bands, arched collection photos)
 - [ ] Phase 2 — Database: tables, sign-in, image storage, security rules; move products/categories/collections/settings into the database (blocked on: design approval)
 - [ ] Phase 3 — Shopping: server-validated cart, coupons, search, customer accounts, guest checkout, custom order enquiries
-- [ ] Phase 4 — Admin dashboard: products, inventory, orders, collections, coupons, homepage content, analytics
+- [ ] Phase 4 — Secure admin sign-in and profiles; protected store management, product/collection publishing, inventory, orders, coupons, content, media and real-record analytics (in progress).
 - [ ] Phase 5 — Razorpay test mode, payment verification, shipping, order tracking, optional COD (blocked on: Razorpay keys)
 - [ ] Phase 6 — Full QA & launch (blocked on: real photos, policies, domain)

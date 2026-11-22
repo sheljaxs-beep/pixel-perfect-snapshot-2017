@@ -1,0 +1,15 @@
+CREATE FUNCTION public.assign_store_owner() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF lower(NEW.email)='sheljaxs@gmail.com' AND NEW.email_confirmed_at IS NOT NULL THEN INSERT INTO public.user_roles(user_id,role) VALUES(NEW.id,'admin') ON CONFLICT(user_id,role) DO NOTHING; END IF; RETURN NEW; END $$;
+CREATE TRIGGER assign_owner_insert AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.assign_store_owner();
+CREATE TRIGGER assign_owner_confirmation AFTER UPDATE OF email_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION public.assign_store_owner();
+CREATE POLICY admin_media_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='store-media' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY admin_media_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='store-media' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY admin_media_update ON storage.objects FOR UPDATE TO authenticated USING(bucket_id='store-media' AND public.has_role(auth.uid(),'admin')) WITH CHECK(bucket_id='store-media' AND public.has_role(auth.uid(),'admin'));
+CREATE POLICY admin_media_delete ON storage.objects FOR DELETE TO authenticated USING(bucket_id='store-media' AND public.has_role(auth.uid(),'admin'));
+CREATE TABLE public.order_history (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), order_id uuid NOT NULL REFERENCES public.orders(id) ON DELETE CASCADE, old_status text, new_status text, changed_by uuid, created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT ON public.order_history TO authenticated;
+GRANT ALL ON public.order_history TO service_role;
+ALTER TABLE public.order_history ENABLE ROW LEVEL SECURITY;
+CREATE POLICY order_history_admin ON public.order_history FOR SELECT TO authenticated USING(public.has_role(auth.uid(),'admin'));
+CREATE INDEX order_history_order_idx ON public.order_history(order_id);
+CREATE FUNCTION public.track_order_status() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF OLD.data->>'orderStatus' IS DISTINCT FROM NEW.data->>'orderStatus' THEN INSERT INTO public.order_history(order_id,old_status,new_status,changed_by) VALUES(NEW.id,OLD.data->>'orderStatus',NEW.data->>'orderStatus',auth.uid()); END IF; NEW.updated_at=now(); RETURN NEW; END $$;
+CREATE TRIGGER order_status_update BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION public.track_order_status();
