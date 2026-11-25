@@ -19,7 +19,7 @@ export const getStoreCatalog = createServerFn({ method: "GET" }).handler(async (
   ]);
   if (p.error || c.error || col.error || content.error) throw new Error("Unable to load the store catalogue");
   const managed = content.data.some((row) => row.slug === "catalog-mode");
-  const contentMap = Object.fromEntries(content.data.map((row) => [row.slug, row.data as Record<string, unknown>]));
+  const contentMap = Object.fromEntries(content.data.map((row) => [row.slug, row.data as Record<string, string | number | boolean | null>]));
   const map = <T,>(rows: { slug: string; data: unknown }[]) => rows.map((row) => ({ ...row.data as object, slug: row.slug }) as T);
   const result = { products: managed ? map<Product>(p.data) : products, categories: managed ? map<Category>(c.data).sort((a,b) => Number((a as unknown as Record<string,unknown>)['sortOrder'] ?? 0)-Number((b as unknown as Record<string,unknown>)['sortOrder'] ?? 0)) : categories, collections: managed ? map<Collection>(col.data) : collections, siteSettings: { ...siteSettings, ...contentMap['site-settings'] }, content: contentMap, managed };
   // Only references from published, publicly readable records can receive a display URL.
