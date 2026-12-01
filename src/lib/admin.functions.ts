@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
-import { editableTables, mutationSchema, validateRecord } from "./admin-schema";
+import { editableTables, fulfillmentSchema, mutationSchema, validateRecord } from "./admin-schema";
 
 export const checkAdmin = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
@@ -29,17 +29,48 @@ export const saveAdminRecord = createServerFn({ method: "POST" }).middleware([re
   .handler(async ({ data, context }) => {
     const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (role.error || !role.data) throw new Error("Forbidden: administrator access required");
-    let clean = validateRecord(data.table, data.data);
-    if (data.table === "orders") {
-      if (!data.id) throw new Error("Orders are created only by verified checkout");
-      const existing = await context.supabase.from("orders").select("data").eq("id", data.id).single();
-      if (existing.error) throw new Error(existing.error.message);
-      clean = { ...existing.data.data as object, orderStatus: data.data['orderStatus'], courier: data.data['courier'], trackingNumber: data.data['trackingNumber'] };
-    }
+    if (data.table === "orders") throw new Error("Use the order fulfillment workflow to update orders");
+    const clean = validateRecord(data.table, data.data);
+    if (data.table === "products" && data.status === "published" && clean['isDemo'] === true) throw new Error("Demo products cannot be published as real inventory");
     const record = { slug: data.slug, status: data.status, data: JSON.parse(JSON.stringify(clean)), updated_at: new Date().toISOString() };
     const result = data.id ? await context.supabase.from(data.table).update(record).eq("id", data.id).select().single() : await context.supabase.from(data.table).insert(record).select().single();
     if (result.error) throw new Error(result.error.message);
     return result.data;
+  });
+
+export const updateOrderFulfillment = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((value) => fulfillmentSchema.parse(value)).handler(async ({ data, context }) => {
+    const result = await context.supabase.rpc("update_order_fulfillment", { _order_id: data.id, _status: data.orderStatus, _courier: data.courier, _tracking_number: data.trackingNumber, _expected_updated_at: data.expectedUpdatedAt });
+    if (result.error) throw new Error(result.error.message);
+    return result.data;
+  });
+
+export const getAdminOrder = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((value) => z.object({ id: z.string().uuid() }).parse(value)).handler(async ({ data, context }) => {
+    const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (role.error || !role.data) throw new Error("Administrator access required");
+    const [order, history] = await Promise.all([
+      context.supabase.from("orders").select("*").eq("id", data.id).single(),
+      context.supabase.from("order_history").select("*").eq("order_id", data.id).order("created_at", { ascending: false }),
+    ]);
+    if (order.error) throw new Error("Order not found");
+    if (history.error) throw new Error("Unable to read order history");
+    return { order: order.data, history: history.data };
+  });
+
+export const getAdminReport = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((value) => z.object({ from: z.string().datetime(), to: z.string().datetime() }).parse(value))
+  .handler(async ({ data, context }) => {
+    const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (role.error || !role.data) throw new Error("Administrator access required");
+    const orders = [];
+    for (let page = 0; ; page++) {
+      const result = await context.supabase.from("orders").select("id,slug,data,created_at,updated_at,status").gte("created_at", data.from).lte("created_at", data.to).order("created_at", { ascending: false }).range(page * 500, page * 500 + 499);
+      if (result.error) throw new Error("Unable to read sales report");
+      orders.push(...result.data);
+      if (result.data.length < 500) break;
+    }
+    return orders;
   });
 
 export const deleteAdminRecord = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])

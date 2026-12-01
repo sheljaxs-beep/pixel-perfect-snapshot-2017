@@ -12,6 +12,7 @@ export const productSchema = z.object({
   stock: z.number().int().min(0).max(1000000), isNew: z.boolean(), isBestseller: z.boolean(), isFeatured: z.boolean(), popularity: z.number().min(0), createdAt: z.string(), isDemo: z.boolean(),
 }).refine((p) => p.salePrice === undefined || p.salePrice <= p.price, { message: "Sale price cannot exceed regular price", path: ["salePrice"] });
 export const orderStatuses = ["Pending", "Confirmed", "Processing", "Shipped", "Out for Delivery", "Delivered", "Cancelled", "Returned", "Refunded"] as const;
+export const fulfillmentSchema = z.object({ id: z.string().uuid(), orderStatus: z.enum(orderStatuses), courier: z.string().trim().max(150), trackingNumber: z.string().trim().max(150), expectedUpdatedAt: z.string().datetime({ offset: true }) }).strict();
 export const editableTables = ["products", "categories", "collections", "orders", "coupons", "custom_requests", "reviews", "website_content", "media_assets", "notifications", "addresses"] as const;
 export const mutationSchema = z.object({ table: z.enum(editableTables), id: z.string().uuid().optional(), slug: z.string().trim().min(1).max(120).regex(/^[a-z0-9-]+$/), status: recordStatus, data: z.record(z.unknown()) });
 export function validateRecord(table: string, input: Record<string, unknown>) {
