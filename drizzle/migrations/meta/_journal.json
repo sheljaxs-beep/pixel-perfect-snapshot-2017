@@ -15,6 +15,13 @@
       "when": 1795341951058,
       "tag": "0001_owner_access_and_media_security",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796101158086,
+      "tag": "0002_order_shipment_audit",
+      "breakpoints": true
     }
   ]
 }

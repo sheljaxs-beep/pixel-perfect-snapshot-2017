@@ -243,24 +243,36 @@ export type Database = {
           changed_by: string | null
           created_at: string
           id: string
+          new_courier: string | null
           new_status: string | null
+          new_tracking_number: string | null
+          old_courier: string | null
           old_status: string | null
+          old_tracking_number: string | null
           order_id: string
         }
         Insert: {
           changed_by?: string | null
           created_at?: string
           id?: string
+          new_courier?: string | null
           new_status?: string | null
+          new_tracking_number?: string | null
+          old_courier?: string | null
           old_status?: string | null
+          old_tracking_number?: string | null
           order_id: string
         }
         Update: {
           changed_by?: string | null
           created_at?: string
           id?: string
+          new_courier?: string | null
           new_status?: string | null
+          new_tracking_number?: string | null
+          old_courier?: string | null
           old_status?: string | null
+          old_tracking_number?: string | null
           order_id?: string
         }
         Relationships: [
@@ -435,6 +447,16 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      update_order_fulfillment: {
+        Args: {
+          _courier: string
+          _expected_updated_at: string
+          _order_id: string
+          _status: string
+          _tracking_number: string
+        }
+        Returns: Json
       }
     }
     Enums: {
