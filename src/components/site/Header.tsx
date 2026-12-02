@@ -1,8 +1,10 @@
+import { useAuth } from "@/lib/auth";
+import { useCatalog } from "@/lib/catalog-context";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import { categories, collections, newArrivals, siteSettings } from "@/lib/catalog";
+
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Wordmark } from "./Logo";
@@ -15,6 +17,8 @@ const navLink =
   "eyebrow relative whitespace-nowrap py-2 tracking-[0.16em] text-on-navy transition-colors hover:text-gold after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100 data-[status=active]:text-gold";
 
 export function Header() {
+  const { categories, collections, newArrivals, siteSettings } = useCatalog();
+  const { user } = useAuth();
   const [mega, setMega] = useState<Mega>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -74,7 +78,7 @@ export function Header() {
             <IconButton label="Search" onClick={() => setSearchOpen(true)}>
               <Search className="size-[18px]" strokeWidth={1.5} />
             </IconButton>
-            <Link to="/account" aria-label="Account" className="hidden size-10 place-items-center text-on-navy hover:text-gold sm:grid">
+            <Link to={user ? "/admin" : "/auth"} aria-label={user ? "Store dashboard" : "Admin sign in"} className="hidden size-10 place-items-center text-on-navy hover:text-gold sm:grid">
               <User className="size-[18px]" strokeWidth={1.5} />
             </Link>
             <Link to="/wishlist" aria-label={`Wishlist, ${wishlist.length} items`} className="relative grid size-10 place-items-center text-on-navy hover:text-gold">

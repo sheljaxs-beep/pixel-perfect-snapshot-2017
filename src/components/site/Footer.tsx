@@ -1,6 +1,7 @@
+import { useCatalog } from "@/lib/catalog-context";
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram } from "lucide-react";
-import { categories, siteSettings } from "@/lib/catalog";
+
 import { FullLogo } from "./Logo";
 import { NewsletterForm } from "./Newsletter";
 import { helpPages, type HelpSlug } from "./nav";
@@ -8,6 +9,7 @@ import { helpPages, type HelpSlug } from "./nav";
 const linkCls = "text-sm text-on-navy-muted transition-colors hover:text-gold";
 
 export function Footer() {
+  const { categories, siteSettings, managed } = useCatalog();
   return (
     <footer className="bg-navy text-on-navy">
       <div className="container-lux grid gap-14 py-20 lg:grid-cols-[1.2fr_2fr]">
@@ -29,6 +31,7 @@ export function Footer() {
             <Link to="/our-story" className={linkCls}>Our Story</Link>
             <Link to="/collections" className={linkCls}>Collections</Link>
             <Link to="/contact" className={linkCls}>Contact</Link>
+            <Link to="/auth" className={linkCls}>Store admin</Link>
           </FooterCol>
           <FooterCol title="Shop">
             {categories.map((c) => (
@@ -61,7 +64,7 @@ export function Footer() {
       <div className="border-t border-navy-line">
         <div className="container-lux flex flex-col items-center justify-between gap-3 py-6 text-xs text-on-navy-muted sm:flex-row">
           <p>© {new Date().getFullYear()} STEILZA. Handcrafted in India.</p>
-          <p>Prices in INR · Demo catalogue — not live inventory</p>
+          <p>{managed ? "Prices in INR" : "Prices in INR · Demo catalogue — not live inventory"}</p>
         </div>
       </div>
     </footer>

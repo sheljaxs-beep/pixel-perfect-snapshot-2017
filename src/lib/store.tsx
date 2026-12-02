@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { effectivePrice, getProduct, type Product } from "./catalog";
+import { useCatalog } from "./catalog-context";
+import { effectivePrice, type Product } from "./catalog";
 
 export interface CartLine {
   slug: string;
@@ -31,6 +32,7 @@ export function clampQty(qty: number, stock: number) {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
+  const { getProduct } = useCatalog();
   const [cart, setCart] = useState<CartLine[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -46,7 +48,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       /* ignore corrupt storage */
     }
     setHydrated(true);
-  }, []);
+  }, [getProduct]);
 
   useEffect(() => {
     if (hydrated) localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -63,13 +65,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (existing) return prev.map((l) => (l.slug === slug ? { ...l, qty: clampQty(l.qty + qty, p.stock) } : l));
       return [...prev, { slug, qty: clampQty(qty, p.stock) }];
     });
-  }, []);
+  }, [getProduct]);
 
   const setQty = useCallback((slug: string, qty: number) => {
     const p = getProduct(slug);
     if (!p) return;
     setCart((prev) => prev.map((l) => (l.slug === slug ? { ...l, qty: clampQty(qty, p.stock) } : l)));
-  }, []);
+  }, [getProduct]);
 
   const removeFromCart = useCallback((slug: string) => setCart((prev) => prev.filter((l) => l.slug !== slug)), []);
 
@@ -99,7 +101,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       toggleWishlist,
       isWishlisted: (slug) => wishlist.includes(slug),
     };
-  }, [cart, wishlist, cartOpen, addToCart, setQty, removeFromCart, toggleWishlist]);
+  }, [cart, wishlist, cartOpen, addToCart, setQty, removeFromCart, toggleWishlist, getProduct]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }

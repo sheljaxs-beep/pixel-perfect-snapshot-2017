@@ -1,12 +1,14 @@
+import { useCatalog } from "@/lib/catalog-context";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 import { useMemo, useState } from "react";
-import { categories, formatINR, effectivePrice, searchProducts } from "@/lib/catalog";
+import { formatINR, effectivePrice } from "@/lib/catalog";
 
 export function SearchOverlay({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+  const { categories, searchProducts } = useCatalog();
   const [q, setQ] = useState("");
-  const results = useMemo(() => searchProducts(q), [q]);
+  const results = useMemo(() => searchProducts(q), [q, searchProducts]);
   const close = () => {
     onOpenChange(false);
     setQ("");

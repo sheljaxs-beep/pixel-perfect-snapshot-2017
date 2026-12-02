@@ -1,9 +1,10 @@
+import { useCatalog } from "@/lib/catalog-context";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductCard } from "@/components/site/ProductCard";
-import { getProduct } from "@/lib/catalog";
+
 import { useStore } from "@/lib/store";
 
 export const Route = createFileRoute("/wishlist")({
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/wishlist")({
 });
 
 function Wishlist() {
+  const { getProduct } = useCatalog();
   const { wishlist } = useStore();
   const items = wishlist.map(getProduct).filter((p) => p !== undefined);
   return (

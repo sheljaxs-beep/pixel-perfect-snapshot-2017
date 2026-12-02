@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Dashboard } from '@/components/admin/Dashboard';
+export const Route = createFileRoute('/_authenticated/admin/')({ head: () => ({ meta: [{ title:'Dashboard | STEILZA Admin' },{ name:'description',content:'Live overview of STEILZA orders, inventory, customers and revenue.' },{ property:'og:title',content:'Dashboard | STEILZA Admin' },{ property:'og:description',content:'Authorised STEILZA store overview.' },{ property:'og:type',content:'website' },{ name:'twitter:card',content:'summary' },{ name:'robots',content:'noindex' }] }), component: Dashboard });

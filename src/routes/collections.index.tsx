@@ -1,7 +1,8 @@
+import { useCatalog } from "@/lib/catalog-context";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
-import { collections, images, products } from "@/lib/catalog";
+import { images } from "@/lib/catalog";
 
 export const Route = createFileRoute("/collections/")({
   head: () => ({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/collections/")({
 });
 
 function Collections() {
+  const { collections, products } = useCatalog();
   return (
     <>
       <PageHero eyebrow="Signature collections" title="Six Stories, Poured by Hand" intro="Each collection begins with a single inspiration — then becomes something you can wear." image={images.storyArtisan} crumbs={[{ label: "Collections" }]} />

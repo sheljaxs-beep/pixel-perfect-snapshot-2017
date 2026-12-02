@@ -1,11 +1,14 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { storeCatalogQuery } from "@/lib/catalog-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductListing } from "@/components/site/ProductListing";
-import { getCategory, products } from "@/lib/catalog";
+
 
 export const Route = createFileRoute("/shop/$category")({
-  loader: ({ params }) => {
-    const category = getCategory(params.category);
+  loader: async ({ params, context }) => {
+    const catalog = await context.queryClient.ensureQueryData(storeCatalogQuery);
+    const category = catalog.categories.find(item => item.slug === params.category);
     if (!category) throw notFound();
     return { category };
   },
@@ -28,6 +31,7 @@ export const Route = createFileRoute("/shop/$category")({
 });
 
 function CategoryPage() {
+  const { products } = useCatalog();
   const { category } = Route.useLoaderData();
   const list = products.filter((p) => p.category === category.slug);
   return (

@@ -10,11 +10,17 @@ export const checkAdmin = createServerFn({ method: "POST" }).middleware([require
 });
 
 export const getAdminRecords = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((value) => z.object({ table: z.enum([...editableTables, "profiles", "inventory_movements", "order_history"]), page: z.number().int().min(0).default(0) }).parse(value))
+  .inputValidator((value) => z.object({ table: z.enum([...editableTables, "profiles", "inventory_movements", "order_history"]), page: z.number().int().min(0).default(0), search: z.string().max(150).default(""), status: z.string().max(50).default("") }).parse(value))
   .handler(async ({ data, context }) => {
     const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (role.error || !role.data) throw new Error("Forbidden: administrator access required");
-    const result = await context.supabase.from(data.table).select("*", { count: "exact" }).order("created_at", { ascending: false }).range(data.page * 50, data.page * 50 + 49);
+    let query = context.supabase.from(data.table).select("*", { count: "exact" });
+    const search = data.search.replace(/[^a-zA-Z0-9 @._-]/g, "").trim();
+    if (search && data.table === "profiles") query = query.or(`display_name.ilike.%${search}%,email.ilike.%${search}%`);
+    else if (search && editableTables.some(table => table === data.table)) query = query.or(`slug.ilike.%${search}%,data->>name.ilike.%${search}%,data->>customerName.ilike.%${search}%,data->>email.ilike.%${search}%,data->>trackingNumber.ilike.%${search}%`);
+    if (data.status && data.table === "orders") query = query.eq("data->>orderStatus", data.status);
+    else if (data.status && editableTables.some(table => table === data.table)) query = query.eq("status", data.status);
+    const result = await query.order("created_at", { ascending: false }).range(data.page * 50, data.page * 50 + 49);
     if (result.error) throw new Error(result.error.message);
     return { rows: result.data, count: result.count ?? 0 };
   });
@@ -31,7 +37,7 @@ export const saveAdminRecord = createServerFn({ method: "POST" }).middleware([re
     if (role.error || !role.data) throw new Error("Forbidden: administrator access required");
     if (data.table === "orders") throw new Error("Use the order fulfillment workflow to update orders");
     const clean = validateRecord(data.table, data.data);
-    if (data.table === "products" && data.status === "published" && clean['isDemo'] === true) throw new Error("Demo products cannot be published as real inventory");
+    if (data.table === "products" && data.status === "published" && data.data['isDemo'] === true) throw new Error("Demo products cannot be published as real inventory");
     const record = { slug: data.slug, status: data.status, data: JSON.parse(JSON.stringify(clean)), updated_at: new Date().toISOString() };
     const result = data.id ? await context.supabase.from(data.table).update(record).eq("id", data.id).select().single() : await context.supabase.from(data.table).insert(record).select().single();
     if (result.error) throw new Error(result.error.message);

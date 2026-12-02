@@ -1,20 +1,16 @@
+import { useCatalog } from "@/lib/catalog-context";
 import { SlidersHorizontal, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
-import {
-  allColours,
-  categories,
-  collections,
-  emptyFilters,
+import { emptyFilters,
   filterAndSort,
   sortLabels,
   type Filters,
   type Product,
-  type SortKey,
-} from "@/lib/catalog";
+  type SortKey } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "./ProductCard";
 
@@ -143,6 +139,7 @@ function toggle<T>(arr: T[], v: T) {
 }
 
 function FilterPanel({ filters, onChange, hide }: { filters: Filters; onChange: (f: Filters) => void; hide: string[] }) {
+  const { categories, collections, allColours } = useCatalog();
   return (
     <div className="space-y-9">
       {!hide.includes("category") && (

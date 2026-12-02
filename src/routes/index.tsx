@@ -1,3 +1,4 @@
+import { useCatalog } from "@/lib/catalog-context";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 import { ArrowRight, Cake, Gem, Gift, HandHeart, Instagram, Palette, PartyPopper, Quote, Sparkles } from "lucide-react";
@@ -13,7 +14,7 @@ import { Tilt, TiltSheen } from "@/components/motion/Tilt";
 import { SceneBoundary } from "@/components/three/SceneBoundary";
 import { useCan3D } from "@/components/three/useCan3D";
 import { cn } from "@/lib/utils";
-import { bestsellers, categories, collections, demoTestimonials, getProduct, images, newArrivals, products, siteSettings } from "@/lib/catalog";
+import { demoTestimonials, getProduct, images } from "@/lib/catalog";
 
 const imageOf = (slug: string) => getProduct(slug)?.images[0] ?? images.heroModel;
 
@@ -53,6 +54,8 @@ function Home() {
 }
 
 function Hero() {
+  const { content } = useCatalog();
+  const hero = content["home-hero"];
   const can3D = useCan3D();
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -63,7 +66,7 @@ function Hero() {
     <section className="curve-bottom relative isolate overflow-hidden bg-navy">
       <div className="hero-atmosphere absolute inset-0 -z-20" />
       <img
-        src={images.heroModel}
+        src={String(hero?.["image"] || images.heroModel)}
         alt="Model wearing STEILZA pressed-flower resin earrings and pendant"
         width={1920}
         height={896}
@@ -84,15 +87,15 @@ function Hero() {
         <div className="max-w-xl">
           <p className="eyebrow animate-fade-up text-gold">Handcrafted resin art jewellery</p>
           <h1 className="display-xl animate-fade-up mt-6 text-on-navy [animation-delay:120ms]">
-            Artistry <em className="font-normal text-gold-light">Beyond</em> Ordinary.
+            {hero?.["heading"] ? String(hero["heading"]) : <>Artistry <em className="font-normal text-gold-light">Beyond</em> Ordinary.</>}
           </h1>
           <p className="animate-fade-up mt-6 max-w-md text-base leading-relaxed text-on-navy-muted [animation-delay:240ms] md:text-lg">
-            Discover a world where handcrafted resin jewellery becomes wearable art.
+            {String(hero?.["description"] || "Discover a world where handcrafted resin jewellery becomes wearable art.")}
           </p>
           <div className="animate-fade-up mt-10 flex flex-wrap gap-4 [animation-delay:360ms]">
             <Magnetic>
               <Button variant="gold" size="xl" asChild>
-                <Link to="/shop">Shop Collection</Link>
+                <Link to="/shop">{String(hero?.["ctaText"] || "Shop Collection")}</Link>
               </Button>
             </Magnetic>
             <Magnetic>
@@ -112,6 +115,7 @@ function Hero() {
 }
 
 function ShopByCategory() {
+  const { categories } = useCatalog();
   return (
     <section className="container-lux py-24 md:py-32">
       <Reveal>
@@ -171,6 +175,7 @@ function ShopByCategory() {
 }
 
 function NewArrivals() {
+  const { newArrivals } = useCatalog();
   const list = newArrivals().slice(0, 4);
   return (
     <section className="bg-card py-24 md:py-32">
@@ -196,6 +201,7 @@ function NewArrivals() {
 }
 
 function SignatureCollections() {
+  const { collections } = useCatalog();
   return (
     <section className="curve-bottom bg-navy py-24 md:py-32">
       <div className="container-lux">
@@ -238,6 +244,7 @@ function SignatureCollections() {
 }
 
 function Bestsellers() {
+  const { bestsellers } = useCatalog();
   const list = bestsellers();
   return (
     <section className="py-24 md:py-32">
@@ -264,6 +271,7 @@ function Bestsellers() {
 }
 
 function BrandStory() {
+  const { content } = useCatalog();
   return (
     <section className="curve-top curve-bottom overflow-hidden bg-secondary">
       <div className="container-lux grid items-center gap-16 py-24 md:grid-cols-2 md:gap-20 md:py-32">
@@ -409,6 +417,7 @@ function Testimonials() {
 }
 
 function InstagramGallery() {
+  const { products, siteSettings } = useCatalog();
   const shots = products.slice(0, 6);
   return (
     <section className="py-24 md:py-32">

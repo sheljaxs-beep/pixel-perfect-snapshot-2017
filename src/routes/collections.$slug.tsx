@@ -1,11 +1,14 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { storeCatalogQuery } from "@/lib/catalog-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductListing } from "@/components/site/ProductListing";
-import { getCollection, products } from "@/lib/catalog";
+
 
 export const Route = createFileRoute("/collections/$slug")({
-  loader: ({ params }) => {
-    const collection = getCollection(params.slug);
+  loader: async ({ params, context }) => {
+    const catalog = await context.queryClient.ensureQueryData(storeCatalogQuery);
+    const collection = catalog.collections.find(item => item.slug === params.slug);
     if (!collection) throw notFound();
     return { collection };
   },
@@ -28,6 +31,7 @@ export const Route = createFileRoute("/collections/$slug")({
 });
 
 function CollectionPage() {
+  const { products } = useCatalog();
   const { collection } = Route.useLoaderData();
   const list = products.filter((p) => p.collection === collection.slug);
   return (

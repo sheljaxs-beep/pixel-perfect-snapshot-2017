@@ -1,3 +1,5 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { storeCatalogQuery } from "@/lib/catalog-query";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
 import { ChevronRight, Heart, Package, RefreshCcw, Star, Truck } from "lucide-react";
 import { useState } from "react";
@@ -14,16 +16,14 @@ import {
   effectivePrice,
   formatINR,
   getCategory,
-  getCollection,
-  getProduct,
-  relatedProducts,
 } from "@/lib/catalog";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }) => {
-    const product = getProduct(params.slug);
+  loader: async ({ params, context }) => {
+    const catalog = await context.queryClient.ensureQueryData(storeCatalogQuery);
+    const product = catalog.products.find(item => item.slug === params.slug);
     if (!product) throw notFound();
     return { product };
   },
@@ -66,6 +66,7 @@ export const Route = createFileRoute("/product/$slug")({
 });
 
 function ProductPage() {
+  const { getCategory, getCollection, relatedProducts } = useCatalog();
   const { product: p } = Route.useLoaderData();
   const { addToCart, toggleWishlist, isWishlisted, setCartOpen } = useStore();
   const navigate = useNavigate();
@@ -108,7 +109,7 @@ function ProductPage() {
             <span className="font-display text-3xl text-primary">{formatINR(effectivePrice(p))}</span>
             {p.salePrice !== undefined && <span className="text-muted-foreground line-through">{formatINR(p.price)}</span>}
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">Demo price · Inclusive of taxes (to be confirmed)</p>
+          <p className="mt-1 text-xs text-muted-foreground">{p.isDemo ? "Demo price · Inclusive of taxes (to be confirmed)" : "Prices in INR"}</p>
 
           <p className={cn("eyebrow mt-6 flex items-center gap-2", soldOut ? "text-muted-foreground" : avail === "low-stock" ? "text-gold" : "text-primary")}>
             <span className={cn("size-1.5 rounded-full", soldOut ? "bg-muted-foreground" : "bg-gold")} />

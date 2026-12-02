@@ -1,7 +1,8 @@
+import { useCatalog } from "@/lib/catalog-context";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductListing } from "@/components/site/ProductListing";
-import { images, products } from "@/lib/catalog";
+import { images } from "@/lib/catalog";
 
 export const Route = createFileRoute("/shop/")({
   head: () => ({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/shop/")({
 });
 
 function ShopAll() {
+  const { products } = useCatalog();
   return (
     <>
       <PageHero eyebrow="The full collection" title="Shop All" intro="Every piece, handcrafted in small batches. Find the one that feels like you." image={images.heroModel} crumbs={[{ label: "Shop All" }]} />

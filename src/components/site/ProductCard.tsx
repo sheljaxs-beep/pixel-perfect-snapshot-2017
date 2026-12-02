@@ -99,7 +99,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           <span className="font-medium text-foreground">{formatINR(effectivePrice(product))}</span>
           {onSale && <span className="text-muted-foreground line-through">{formatINR(product.price)}</span>}
         </p>
-        <p className="mt-1 text-[10px] tracking-[0.2em] text-muted-foreground uppercase">Demo price</p>
+        {product.isDemo && <p className="mt-1 text-[10px] tracking-[0.2em] text-muted-foreground uppercase">Demo price</p>}
       </div>
     </article>
   );

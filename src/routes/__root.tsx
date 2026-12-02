@@ -1,9 +1,10 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useSuspenseQuery } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -17,6 +18,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { StoreProvider } from "@/lib/store";
 import { MotionConfig } from "framer-motion";
 import { CursorGlow, PageTransition, RouteProgress } from "@/components/motion/Ambient";
+import { AuthProvider } from "@/lib/auth";
+import { CatalogProvider } from "@/lib/catalog-context";
+import { storeCatalogQuery } from "@/lib/catalog-query";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -80,6 +84,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }) => context.queryClient.ensureQueryData(storeCatalogQuery),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -136,21 +141,34 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <Storefront />
+      </AuthProvider>
+    </QueryClientProvider>
+  );
+}
+
+function Storefront() {
+  const { data: catalog } = useSuspenseQuery(storeCatalogQuery);
+  const path = useRouterState({ select: s => s.location.pathname });
+  const adminPage = path.startsWith("/admin") || path === "/auth" || path === "/reset-password";
+  return (
+    <CatalogProvider value={catalog}>
       <StoreProvider>
         <MotionConfig reducedMotion="user">
           <RouteProgress />
-          <Header />
+          {!adminPage && <Header />}
           <main id="main">
             <PageTransition>
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
               <Outlet />
             </PageTransition>
           </main>
-          <Footer />
-          <CursorGlow />
+          {!adminPage && <Footer />}
+          {!adminPage && <CursorGlow />}
           <Toaster position="bottom-center" />
         </MotionConfig>
       </StoreProvider>
-    </QueryClientProvider>
+    </CatalogProvider>
   );
 }

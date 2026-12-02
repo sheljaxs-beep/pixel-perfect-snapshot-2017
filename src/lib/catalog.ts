@@ -59,7 +59,7 @@ export interface Product {
   /** Higher = sold more; used for "Bestselling" sort until real order data exists. */
   popularity: number;
   createdAt: string;
-  isDemo: true;
+  isDemo: boolean;
 }
 
 export const categories: Category[] = [

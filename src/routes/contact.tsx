@@ -1,7 +1,8 @@
+import { useCatalog } from "@/lib/catalog-context";
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, Mail } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
-import { siteSettings } from "@/lib/catalog";
+
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
+  const { siteSettings } = useCatalog();
   return (
     <>
       <PageHero eyebrow="We'd love to hear from you" title="Contact" crumbs={[{ label: "Contact" }]} />
