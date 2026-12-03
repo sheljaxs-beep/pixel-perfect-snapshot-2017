@@ -37,3 +37,5 @@ use the editor.
 - Pre-payment checkout keeps shipping details in component memory only; never persist personal addresses in browser storage, and keep payment disabled until server-validated prices and confirmed shipping are available.
 - Decorative 3D scenes share materials, jewellery pieces and the lit canvas from `src/components/three/pieces.tsx`, and are lazy-loaded only when `useCan3D()` passes, so phones never download the 3D engine and both scenes stay visually consistent.
 - Admin list queries separate catalogue tables from profiles and history tables before applying status filters, so column names remain type-checked against the correct table group.
+- Manager invitations use authenticated admin-only server functions and a verified-user acceptance RPC; roles are granted only by the RPC against an unexpired, non-revoked invitation bound to that account, never by profile metadata.
+- Invitation email redirects use an explicit app-origin allowlist; update it when adding a custom domain so emailed setup links cannot redirect to another site.

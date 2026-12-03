@@ -22,6 +22,13 @@
       "when": 1796101158086,
       "tag": "0002_order_shipment_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796278568495,
+      "tag": "0003_store_manager_invitations",
+      "breakpoints": true
     }
   ]
 }

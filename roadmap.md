@@ -12,3 +12,5 @@
 - [ ] Phase 4 orders — Order detail, status changes, courier and tracking details, persistent audit history, search and export.
 - [ ] Phase 5 — Razorpay test mode, payment verification, shipping, order tracking, optional COD (blocked on: Razorpay keys)
 - [ ] Phase 6 — Full QA & launch (blocked on: real photos, policies, domain)
+
+- [ ] Admin invitations — authorised managers receive secure account setup links; configure and verify the owner sign-in.

@@ -19,6 +19,7 @@ export function AdminShell() {
     <p className="eyebrow px-6 pt-6 text-gold">Store workspace</p>
     <nav aria-label="Admin navigation" className="flex-1 space-y-1 overflow-y-auto p-3">
      <Button asChild variant="ghost" className={cn('w-full justify-start text-on-navy-muted hover:bg-navy-deep hover:text-gold', path === '/admin' && 'bg-navy-deep text-gold')}><Link to="/admin" onClick={() => setOpen(false)}><LayoutDashboard /> Dashboard</Link></Button>
+     <Button asChild variant="ghost" className={cn('w-full justify-start text-on-navy-muted hover:bg-navy-deep hover:text-gold', path === '/admin/managers' && 'bg-navy-deep text-gold')}><Link to="/admin/managers" onClick={() => setOpen(false)}><Users />Store managers</Link></Button>
      {adminSections.map((section, i) => { const Icon = icons[i] ?? Package; return <Button key={section} asChild variant="ghost" className={cn('w-full justify-start text-on-navy-muted hover:bg-navy-deep hover:text-gold', path.startsWith('/admin/' + section) && 'bg-navy-deep text-gold')}><Link to="/admin/$section" params={{ section }} onClick={() => setOpen(false)}><Icon />{sectionLabels[section]}</Link></Button>; })}
     </nav>
     <div className="border-t border-navy-line p-3"><Button asChild variant="icon" className="w-full justify-start"><Link to="/"><ExternalLink /> View storefront</Link></Button><Button variant="icon" className="w-full justify-start" onClick={logout}><LogOut /> Sign out</Button></div>
