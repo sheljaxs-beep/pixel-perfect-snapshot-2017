@@ -14,12 +14,20 @@ export const getAdminRecords = createServerFn({ method: "POST" }).middleware([re
   .handler(async ({ data, context }) => {
     const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (role.error || !role.data) throw new Error("Forbidden: administrator access required");
-    let query = context.supabase.from(data.table).select("*", { count: "exact" });
     const search = data.search.replace(/[^a-zA-Z0-9 @._-]/g, "").trim();
-    if (search && data.table === "profiles") query = query.or(`display_name.ilike.%${search}%,email.ilike.%${search}%`);
-    else if (search && editableTables.some(table => table === data.table)) query = query.or(`slug.ilike.%${search}%,data->>name.ilike.%${search}%,data->>customerName.ilike.%${search}%,data->>email.ilike.%${search}%,data->>trackingNumber.ilike.%${search}%`);
-    if (data.status && data.table === "orders") query = query.eq("data->>orderStatus", data.status);
-    else if (data.status && editableTables.some(table => table === data.table)) query = query.eq("status", data.status);
+    // Keep tables without catalogue status columns in a separate builder.
+    if (data.table === "profiles" || data.table === "inventory_movements" || data.table === "order_history") {
+      let query = context.supabase.from(data.table).select("*", { count: "exact" });
+      if (search && data.table === "profiles") query = query.or(`display_name.ilike.%${search}%,email.ilike.%${search}%`);
+      const result = await query.order("created_at", { ascending: false }).range(data.page * 50, data.page * 50 + 49);
+      if (result.error) throw new Error(result.error.message);
+      return { rows: result.data, count: result.count ?? 0 };
+    }
+    let query = context.supabase.from(data.table).select("*", { count: "exact" });
+    if (search) query = query.or(`slug.ilike.%${search}%,data->>name.ilike.%${search}%,data->>customerName.ilike.%${search}%,data->>email.ilike.%${search}%,data->>trackingNumber.ilike.%${search}%`);
+    // orderStatus is JSON text, not the catalogue publication status column.
+    if (data.status && data.table === "orders") query = query.filter("data->>orderStatus", "eq", data.status);
+    else if (data.status) query = query.eq("status", data.status);
     const result = await query.order("created_at", { ascending: false }).range(data.page * 50, data.page * 50 + 49);
     if (result.error) throw new Error(result.error.message);
     return { rows: result.data, count: result.count ?? 0 };

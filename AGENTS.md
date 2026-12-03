@@ -36,3 +36,4 @@ use the editor.
 - Shared storefront UI lives in `src/components/site/`; brand logos are CDN asset pointers in `src/assets/brand/`.
 - Pre-payment checkout keeps shipping details in component memory only; never persist personal addresses in browser storage, and keep payment disabled until server-validated prices and confirmed shipping are available.
 - Decorative 3D scenes share materials, jewellery pieces and the lit canvas from `src/components/three/pieces.tsx`, and are lazy-loaded only when `useCan3D()` passes, so phones never download the 3D engine and both scenes stay visually consistent.
+- Admin list queries separate catalogue tables from profiles and history tables before applying status filters, so column names remain type-checked against the correct table group.
