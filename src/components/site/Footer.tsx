@@ -1,3 +1,4 @@
+import { contentText } from "@/lib/site-content";
 import { useCatalog } from "@/lib/catalog-context";
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram } from "lucide-react";
@@ -9,16 +10,16 @@ import { helpPages, type HelpSlug } from "./nav";
 const linkCls = "text-sm text-on-navy-muted transition-colors hover:text-gold";
 
 export function Footer() {
-  const { categories, siteSettings, managed } = useCatalog();
+  const { categories, siteSettings, managed, content } = useCatalog();
   return (
     <footer className="bg-navy text-on-navy">
       <div className="container-lux grid gap-14 py-20 lg:grid-cols-[1.2fr_2fr]">
         <div className="min-w-0 max-w-sm">
           <FullLogo className="w-44" />
-          <p className="eyebrow mt-8 text-gold">Artistry you can wear.</p>
+          <p className="eyebrow mt-8 text-gold">{contentText(content,"footer","tagline","Artistry you can wear.")}</p>
           <div className="mt-8 rounded-xl border border-navy-line bg-navy-deep/40 p-6">
-            <p className="font-display text-2xl">Join the STEILZA circle</p>
-          <p className="mt-2 text-sm text-on-navy-muted">New collections, studio stories and gifting ideas — never spam.</p>
+            <p className="font-display text-2xl">{contentText(content,"footer","heading","Join the STEILZA circle")}</p>
+          <p className="mt-2 text-sm text-on-navy-muted">{contentText(content,"footer","description","New collections, studio stories and gifting ideas — never spam.")}</p>
           <div className="mt-5">
             <NewsletterForm tone="dark" />
           </div>
@@ -63,7 +64,7 @@ export function Footer() {
       </div>
       <div className="border-t border-navy-line">
         <div className="container-lux flex flex-col items-center justify-between gap-3 py-6 text-xs text-on-navy-muted sm:flex-row">
-          <p>© {new Date().getFullYear()} STEILZA. Handcrafted in India.</p>
+          <p>© {new Date().getFullYear()} {contentText(content,"footer","copyright","STEILZA. Handcrafted in India.")}</p>
           <p>{managed ? "Prices in INR" : "Prices in INR · Demo catalogue — not live inventory"}</p>
         </div>
       </div>

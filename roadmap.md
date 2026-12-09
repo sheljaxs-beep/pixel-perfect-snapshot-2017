@@ -14,3 +14,5 @@
 - [ ] Phase 6 — Full QA & launch (blocked on: real photos, policies, domain)
 
 - [ ] Admin invitations — authorised managers receive secure account setup links; configure and verify the owner sign-in.
+
+- [ ] Admin customisation — structured website editor, homepage visibility/order, logos, contact/social, story, policies and live published content.

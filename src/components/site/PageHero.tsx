@@ -1,3 +1,6 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { contentText } from "@/lib/site-content";
+import { useRouterState } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 
@@ -14,6 +17,10 @@ export function PageHero({
   image?: string;
   crumbs?: { label: string }[];
 }) {
+  const { content } = useCatalog();
+  const pathname = useRouterState({select:state=>state.location.pathname});
+  const key = "page-"+pathname.replace(/^\//,"").replace(/\/$/,"");
+  title = contentText(content,key,"heading",title); eyebrow = contentText(content,key,"eyebrow",eyebrow ?? ""); intro = contentText(content,key,"description",intro ?? ""); image = contentText(content,key,"image",image ?? "");
   return (
     <section className="curve-bottom relative isolate overflow-hidden bg-navy">
       {image && (

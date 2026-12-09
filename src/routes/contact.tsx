@@ -1,3 +1,4 @@
+import { contentText } from "@/lib/site-content";
 import { useCatalog } from "@/lib/catalog-context";
 import { createFileRoute } from "@tanstack/react-router";
 import { Instagram, Mail } from "lucide-react";
@@ -19,10 +20,10 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const { siteSettings } = useCatalog();
+  const { siteSettings, content } = useCatalog();
   return (
     <>
-      <PageHero eyebrow="We'd love to hear from you" title="Contact" crumbs={[{ label: "Contact" }]} />
+      <PageHero eyebrow="We'd love to hear from you" title={contentText(content,"contact-page","heading","Contact")} intro={contentText(content,"contact-page","description","")} crumbs={[{ label: "Contact" }]} />
       <section className="container-lux grid gap-6 py-20 md:grid-cols-2">
         <a href={`mailto:${siteSettings.contactEmail}`} className="group rounded-xl border border-border bg-card p-10 shadow-card transition-colors hover:border-gold">
           <Mail className="size-6 text-gold" strokeWidth={1.25} />

@@ -1,3 +1,5 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { contentText } from "@/lib/site-content";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
@@ -53,10 +55,11 @@ function OurStory() {
 }
 
 function StoryHero() {
+  const { content } = useCatalog();
   const can3D = useCan3D();
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
-  const show3D = can3D && !failed;
+  const show3D = can3D && !failed && content["branding"]?.["enable3D"] !== false;
   const live = show3D && ready;
 
   return (
@@ -64,7 +67,7 @@ function StoryHero() {
       <div className="hero-atmosphere absolute inset-0 -z-20" />
       <Parallax offset={50} className={cn("absolute inset-x-0 -top-[12%] -z-10 h-[124%] transition-opacity duration-1000", live && "opacity-0")}>
         <img
-          src={images.storyArtisan}
+          src={contentText(content,"story-hero","image",images.storyArtisan)}
           alt=""
           aria-hidden
           width={1600}
@@ -96,8 +99,9 @@ function StoryHero() {
         </nav>
         <p className="eyebrow animate-fade-up mt-10 text-gold [animation-delay:100ms]">Our story</p>
         <h1 className="display-xl animate-fade-up mt-5 max-w-2xl text-on-navy [animation-delay:200ms]">
-          More Than Jewellery. A Form of <em className="font-normal text-gold-light">Art.</em>
+          {content["story-hero"]?.["heading"] ? String(content["story-hero"]["heading"]) : <>More Than Jewellery. A Form of <em className="font-normal text-gold-light">Art.</em></>}
         </h1>
+        {content["story-hero"]?.["description"] && <p className="mt-6 max-w-xl text-on-navy-muted">{String(content["story-hero"]["description"])}</p>}
         <span className="gold-rule animate-fade-up mt-10 [animation-delay:320ms]" />
       </div>
       <div aria-hidden className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
@@ -109,6 +113,7 @@ function StoryHero() {
 }
 
 function Intro() {
+  const { content } = useCatalog();
   return (
     <section className="overflow-hidden">
       <div className="container-lux grid items-center gap-14 py-24 md:grid-cols-2 md:py-32">
@@ -117,11 +122,11 @@ function Intro() {
             <p className="eyebrow text-gold">Artistry you can wear</p>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-6 font-display text-3xl leading-snug text-primary md:text-4xl">At STEILZA, every creation begins with imagination.</p>
+            <p className="mt-6 font-display text-3xl leading-snug text-primary md:text-4xl">{contentText(content,"story-intro","heading","At STEILZA, every creation begins with imagination.")}</p>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-8 text-lg leading-relaxed text-foreground/80">
-              We transform colours, textures and artistic inspiration into distinctive jewellery pieces. Each design celebrates individuality and brings a little piece of art into everyday life.
+              {contentText(content,"story-intro","description","We transform colours, textures and artistic inspiration into distinctive jewellery pieces. Each design celebrates individuality and brings a little piece of art into everyday life.")}
             </p>
           </Reveal>
         </div>
@@ -133,7 +138,7 @@ function Intro() {
             <Parallax offset={18}>
               <Tilt surfaceClassName="arch-soft">
                 <RevealImage className="arch-soft relative isolate aspect-[3/4] overflow-hidden bg-card shadow-lift">
-                  <img src={imageOf("botanical-bloom-earrings")} alt="Botanical Bloom Earrings" width={600} height={800} loading="lazy" className="tilt-parallax h-full w-full object-cover" />
+                  <img src={contentText(content,"story-intro","image0",imageOf("botanical-bloom-earrings"))} alt="Botanical Bloom Earrings" width={600} height={800} loading="lazy" className="tilt-parallax h-full w-full object-cover" />
                   <TiltSheen />
                 </RevealImage>
               </Tilt>
@@ -141,7 +146,7 @@ function Intro() {
             <Parallax offset={56} className="mt-12">
               <Tilt surfaceClassName="arch-soft">
                 <RevealImage delay={0.15} className="arch-soft relative isolate aspect-[3/4] overflow-hidden bg-card shadow-lift">
-                  <img src={imageOf("ocean-whisper-pendant")} alt="Ocean Whisper Pendant" width={600} height={800} loading="lazy" className="tilt-parallax h-full w-full object-cover" />
+                  <img src={contentText(content,"story-intro","image1",imageOf("ocean-whisper-pendant"))} alt="Ocean Whisper Pendant" width={600} height={800} loading="lazy" className="tilt-parallax h-full w-full object-cover" />
                   <TiltSheen />
                 </RevealImage>
               </Tilt>
@@ -154,6 +159,7 @@ function Intro() {
 }
 
 function Process() {
+  const { content } = useCatalog();
   return (
     <section className="curve-top curve-bottom relative isolate overflow-hidden bg-navy py-24 md:py-32">
       <div className="hero-atmosphere pointer-events-none absolute inset-0 -z-10 opacity-70" />
@@ -162,8 +168,9 @@ function Process() {
           <p className="eyebrow text-center text-gold">How a piece is made</p>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="display-lg mt-4 text-center text-on-navy">From Imagination to Heirloom</h2>
+          <h2 className="display-lg mt-4 text-center text-on-navy">{contentText(content,"story-process","heading","From Imagination to Heirloom")}</h2>
         </Reveal>
+        {content["story-process"]?.["description"] && <p className="mx-auto mt-6 max-w-2xl text-center text-on-navy-muted">{String(content["story-process"]["description"])}</p>}
         <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-navy-line bg-navy-line sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <div key={s.n} className="group relative overflow-hidden bg-navy p-10 transition-colors duration-700 hover:bg-navy-deep">
@@ -177,8 +184,8 @@ function Process() {
               />
               <Reveal delay={i * 0.12} y={36}>
                 <p className="font-display text-5xl text-gold transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:text-gold-light">{s.n}</p>
-                <h3 className="mt-6 font-display text-2xl text-on-navy">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-on-navy-muted">{s.body}</p>
+                <h3 className="mt-6 font-display text-2xl text-on-navy">{contentText(content,"story-process",`title${i}`,s.title)}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-on-navy-muted">{contentText(content,"story-process",`body${i}`,s.body)}</p>
               </Reveal>
             </div>
           ))}
@@ -189,6 +196,7 @@ function Process() {
 }
 
 function Closing() {
+  const { content } = useCatalog();
   return (
     <section className="relative overflow-hidden">
       <Parallax offset={70} className="pointer-events-none absolute top-20 left-[6%] hidden w-40 lg:block xl:w-48">
@@ -216,12 +224,13 @@ function Closing() {
           </Tilt>
         </Reveal>
         <Reveal delay={0.15}>
-          <h2 className="display-lg mt-12 max-w-2xl">Find the piece that tells your story.</h2>
+          <h2 className="display-lg mt-12 max-w-2xl">{contentText(content,"story-closing","heading","Find the piece that tells your story.")}</h2>
         </Reveal>
+        {content["story-closing"]?.["description"] && <p className="mt-6 max-w-xl text-muted-foreground">{String(content["story-closing"]["description"])}</p>}
         <Reveal delay={0.25}>
           <Magnetic className="mt-10 inline-block">
             <Button variant="navy" size="xl" asChild>
-              <Link to="/shop">Shop the collection</Link>
+              <Link to="/shop">{contentText(content,"story-closing","ctaText","Shop the collection")}</Link>
             </Button>
           </Magnetic>
         </Reveal>

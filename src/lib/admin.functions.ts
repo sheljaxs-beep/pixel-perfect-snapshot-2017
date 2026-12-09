@@ -2,6 +2,26 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { editableTables, fulfillmentSchema, mutationSchema, validateRecord } from "./admin-schema";
+import { validateSiteContent } from './site-content';
+
+export const getWebsiteContent = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
+  const role = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
+  if (role.error || !role.data) throw new Error('Administrator access required');
+  const result = await context.supabase.from('website_content').select('*').order('slug');
+  if (result.error) throw new Error('Unable to load website content');
+  return result.data;
+});
+
+export const saveWebsiteContent = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
+  .inputValidator(value => z.object({ slug: z.string(), status: z.enum(['draft','published']), data: z.record(z.unknown()) }).parse(value))
+  .handler(async ({ context, data }) => {
+    const role = await context.supabase.rpc('has_role', { _user_id: context.userId, _role: 'admin' });
+    if (role.error || !role.data) throw new Error('Administrator access required');
+    const clean = validateSiteContent(data.slug, data.data);
+    const result = await context.supabase.from('website_content').upsert({ slug:data.slug,status:data.status,data:JSON.parse(JSON.stringify(clean)),updated_at:new Date().toISOString() }, { onConflict:'slug' }).select().single();
+    if (result.error) throw new Error('Unable to save website content');
+    return result.data;
+  });
 
 export const checkAdmin = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).handler(async ({ context }) => {
   const { data, error } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });

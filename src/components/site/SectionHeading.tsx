@@ -1,6 +1,9 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { contentText } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
 export function SectionHeading({
+  contentKey,
   eyebrow,
   title,
   intro,
@@ -8,6 +11,7 @@ export function SectionHeading({
   tone = "light",
   className,
 }: {
+  contentKey?: string;
   eyebrow?: string;
   title: string;
   intro?: string;
@@ -15,6 +19,8 @@ export function SectionHeading({
   tone?: "light" | "dark";
   className?: string;
 }) {
+  const { content } = useCatalog();
+  if (contentKey) { eyebrow = contentText(content,contentKey,"eyebrow",eyebrow ?? ""); title = contentText(content,contentKey,"heading",title); intro = contentText(content,contentKey,"description",intro ?? ""); }
   return (
     <div className={cn("max-w-2xl", align === "center" ? "mx-auto text-center" : "", className)}>
       {eyebrow && <p className={cn("eyebrow mb-4", tone === "dark" ? "text-gold" : "text-gold")}>{eyebrow}</p>}

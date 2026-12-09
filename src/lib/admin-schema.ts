@@ -9,6 +9,7 @@ export const productSchema = z.object({
   price: z.number().min(0).max(10000000), salePrice: z.number().min(0).optional(),
   category: z.enum(["earrings", "pendants", "necklaces", "rings", "bracelets"]), collection: z.string().max(100),
   images: z.array(z.string().min(1).max(2000)).max(20), dimensions: z.string().max(200), material: z.string().max(500), colours: z.array(z.string().max(50)).max(20),
+  videos: z.array(z.string().max(2000)).max(20).optional(), model: z.string().max(2000).optional(), weight: z.string().max(200).optional(),
   stock: z.number().int().min(0).max(1000000), isNew: z.boolean(), isBestseller: z.boolean(), isFeatured: z.boolean(), popularity: z.number().min(0), createdAt: z.string(), isDemo: z.boolean(),
 }).refine((p) => p.salePrice === undefined || p.salePrice <= p.price, { message: "Sale price cannot exceed regular price", path: ["salePrice"] });
 export const orderStatuses = ["Pending", "Confirmed", "Processing", "Shipped", "Out for Delivery", "Delivered", "Cancelled", "Returned", "Refunded"] as const;

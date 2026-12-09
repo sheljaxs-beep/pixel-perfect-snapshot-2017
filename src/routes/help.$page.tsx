@@ -1,3 +1,5 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { contentText } from "@/lib/site-content";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PageHero } from "@/components/site/PageHero";
@@ -42,13 +44,16 @@ export const Route = createFileRoute("/help/$page")({
 
 function HelpPage() {
   const { slug } = Route.useLoaderData();
+  const { content } = useCatalog();
+  const customBody = contentText(content,"help-"+slug,"body","");
+  const questions = Array.from({length:8},(_,i)=>({q:contentText(content,"help-faqs",`question${i}`,faqs[i]?.q ?? ""),a:contentText(content,"help-faqs",`answer${i}`,faqs[i]?.a ?? "")})).filter(item=>item.q && item.a);
   return (
     <>
-      <PageHero eyebrow="Customer care" title={helpPages[slug]} crumbs={[{ label: "Customer care" }, { label: helpPages[slug] }]} />
+      <PageHero eyebrow="Customer care" title={contentText(content,"help-"+slug,"heading",helpPages[slug])} crumbs={[{ label: "Customer care" }, { label: helpPages[slug] }]} />
       <section className="container-lux max-w-3xl py-16 md:py-24">
         {slug === "faqs" ? (
           <Accordion type="single" collapsible>
-            {faqs.map((f) => (
+            {questions.map((f) => (
               <AccordionItem key={f.q} value={f.q}>
                 <AccordionTrigger className="text-left font-display text-xl font-normal">{f.q}</AccordionTrigger>
                 <AccordionContent className="leading-relaxed text-foreground/80">{f.a}</AccordionContent>
@@ -58,7 +63,7 @@ function HelpPage() {
         ) : (
           <div className="space-y-5 text-lg leading-relaxed text-foreground/80">
             <p className="eyebrow border-l-2 border-gold pl-4 text-[10px] text-muted-foreground">Draft — final policy to be confirmed by STEILZA before launch</p>
-            {body[slug].map((p) => (
+            {(customBody ? customBody.split(/\n\s*\n/).filter(Boolean) : body[slug]).map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>

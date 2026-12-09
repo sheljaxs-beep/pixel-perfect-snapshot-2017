@@ -1,3 +1,5 @@
+import { useCatalog } from "@/lib/catalog-context";
+import { contentText } from "@/lib/site-content";
 import { useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, MapPin, Package, ShoppingBag, Truck } from "lucide-react";
@@ -34,6 +36,7 @@ const fields: { name: keyof ShippingDetails; label: string; autoComplete: string
 ];
 
 function Checkout() {
+  const { content } = useCatalog();
   const { cartItems, cartCount, subtotal } = useStore();
   const [step, setStep] = useState(0);
   const [shipping, setShipping] = useState<ShippingDetails>({ fullName: "", email: "", phone: "", address: "", apartment: "", city: "", state: "", pincode: "" });
@@ -74,7 +77,7 @@ function Checkout() {
     <section className="container-lux py-10 md:py-16">
       <Button asChild variant="link" className="mb-6 px-0"><Link to="/cart"><ArrowLeft /> Back to bag</Link></Button>
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-8">
-        <div><p className="eyebrow text-gold">STEILZA</p><h1 className="mt-2 font-display text-4xl text-primary md:text-5xl">Checkout</h1></div>
+        <div><p className="eyebrow text-gold">STEILZA</p><h1 className="mt-2 font-display text-4xl text-primary md:text-5xl">{contentText(content,"page-checkout","heading","Checkout")}</h1></div>
         <p className="text-xs text-muted-foreground">Preview checkout · No payment or order will be placed</p>
       </div>
       {cartItems.length === 0 ? (
@@ -94,7 +97,7 @@ function Checkout() {
           </ol>
           <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_360px] xl:gap-16">
             <div className="min-w-0 pb-6">
-              <h2 ref={heading} tabIndex={-1} className="font-display text-3xl text-primary outline-none">{step === 0 ? "Where shall we send your pieces?" : step === 1 ? "Choose your delivery" : "Review your order"}</h2>
+              <h2 ref={heading} tabIndex={-1} className="font-display text-3xl text-primary outline-none">{step === 0 ? contentText(content,"page-checkout","shippingHeading","Where shall we send your pieces?") : step === 1 ? contentText(content,"page-checkout","deliveryHeading","Choose your delivery") : contentText(content,"page-checkout","reviewHeading","Review your order")}</h2>
               {step === 0 && (
                 <form noValidate onSubmit={submitShipping} className="mt-7">
                   <div className="grid gap-5 sm:grid-cols-2">

@@ -39,3 +39,5 @@ use the editor.
 - Admin list queries separate catalogue tables from profiles and history tables before applying status filters, so column names remain type-checked against the correct table group.
 - Manager invitations use authenticated admin-only server functions and a verified-user acceptance RPC; roles are granted only by the RPC against an unexpired, non-revoked invitation bound to that account, never by profile metadata.
 - Invitation email redirects use an explicit app-origin allowlist; update it when adding a custom domain so emailed setup links cannot redirect to another site.
+
+- Website customisation uses the shared content field registry and admin-only keyed saves; storefront reads only published content and resolves uploaded references after public-record filtering.

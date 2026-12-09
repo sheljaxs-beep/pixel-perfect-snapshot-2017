@@ -1,3 +1,4 @@
+import { contentText, orderedHomeSections } from "@/lib/site-content";
 import { useCatalog } from "@/lib/catalog-context";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
@@ -36,21 +37,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  return (
-    <>
-      <Hero />
-      <ShopByCategory />
-      <NewArrivals />
-      <SignatureCollections />
-      <Bestsellers />
-      <BrandStory />
-      <WhySteilza />
-      <Gifting />
-      <Testimonials />
-      <InstagramGallery />
-      <NewsletterBand />
-    </>
-  );
+  const { content } = useCatalog();
+  const sections = { 'home-hero':Hero,'home-categories':ShopByCategory,'home-arrivals':NewArrivals,'home-collections':SignatureCollections,'home-bestsellers':Bestsellers,'home-story':BrandStory,'home-values':WhySteilza,'home-gifting':Gifting,'home-testimonials':Testimonials,'home-instagram':InstagramGallery,'home-newsletter':NewsletterBand };
+  return <>{orderedHomeSections(content).map(key=>{ const Section = sections[key]; return <Section key={key} />; })}</>;
 }
 
 function Hero() {
@@ -59,7 +48,7 @@ function Hero() {
   const can3D = useCan3D();
   const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
-  const show3D = can3D && !failed;
+  const show3D = can3D && !failed && content["branding"]?.["enable3D"] !== false;
   const live = show3D && ready;
 
   return (
@@ -85,7 +74,7 @@ function Hero() {
       <div className="veil-left pointer-events-none absolute inset-0 -z-10" />
       <div className="container-lux flex min-h-[min(78vh,720px)] items-center py-24 md:min-h-[clamp(620px,calc(100svh-6.5rem),880px)]">
         <div className="max-w-xl">
-          <p className="eyebrow animate-fade-up text-gold">Handcrafted resin art jewellery</p>
+          <p className="eyebrow animate-fade-up text-gold">{contentText(content,"home-hero","eyebrow","Handcrafted resin art jewellery")}</p>
           <h1 className="display-xl animate-fade-up mt-6 text-on-navy [animation-delay:120ms]">
             {hero?.["heading"] ? String(hero["heading"]) : <>Artistry <em className="font-normal text-gold-light">Beyond</em> Ordinary.</>}
           </h1>
@@ -100,7 +89,7 @@ function Hero() {
             </Magnetic>
             <Magnetic>
               <Button variant="outline-light" size="xl" asChild>
-                <Link to="/our-story">Explore STEILZA</Link>
+                <Link to="/our-story">{contentText(content,"home-hero","secondaryCtaText","Explore STEILZA")}</Link>
               </Button>
             </Magnetic>
           </div>
@@ -119,7 +108,7 @@ function ShopByCategory() {
   return (
     <section className="container-lux py-24 md:py-32">
       <Reveal>
-        <SectionHeading eyebrow="Shop by category" title="Discover Your Style" />
+        <SectionHeading contentKey="home-categories" eyebrow="Shop by category" title="Discover Your Style" />
       </Reveal>
       <div className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-5 md:gap-5 md:overflow-visible md:px-0 lg:gap-7">
         {categories.map((c, i) => (
@@ -175,17 +164,17 @@ function ShopByCategory() {
 }
 
 function NewArrivals() {
-  const { newArrivals } = useCatalog();
+  const { newArrivals, content } = useCatalog();
   const list = newArrivals().slice(0, 4);
   return (
     <section className="bg-card py-24 md:py-32">
       <div className="container-lux">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
-            <SectionHeading eyebrow="New arrivals" title="New Expressions of Art" align="left" />
+            <SectionHeading contentKey="home-arrivals" eyebrow="New arrivals" title="New Expressions of Art" align="left" />
           </Reveal>
           <Button variant="link-gold" className="h-auto px-0 py-2" asChild>
-            <Link to="/shop">View all new pieces</Link>
+            <Link to="/shop">{contentText(content,"home-arrivals","ctaText","View all new pieces")}</Link>
           </Button>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4">
@@ -207,7 +196,7 @@ function SignatureCollections() {
       <div className="container-lux">
         <Reveal>
           <SectionHeading
-            eyebrow="Signature collections"
+            contentKey="home-collections" eyebrow="Signature collections"
             title="Six Stories, Poured by Hand"
             intro="Each collection begins with a single inspiration — a garden, a tide, a sky full of stars."
             tone="dark"
@@ -250,7 +239,7 @@ function Bestsellers() {
     <section className="py-24 md:py-32">
       <div className="container-lux">
         <Reveal>
-          <SectionHeading eyebrow="Bestsellers" title="The Pieces Everyone Loves" />
+          <SectionHeading contentKey="home-bestsellers" eyebrow="Bestsellers" title="The Pieces Everyone Loves" />
         </Reveal>
         <Carousel opts={{ align: "start", loop: false }} className="mt-14">
           <CarouselContent className="-ml-4 md:-ml-6">
@@ -281,7 +270,7 @@ function BrandStory() {
           </Parallax>
           <RevealImage className="organic relative isolate aspect-[4/5] overflow-hidden">
             <Parallax offset={30} className="absolute inset-x-0 -top-[8%] h-[116%]">
-              <img src={images.storyArtisan} alt="An artisan placing a pressed flower into a resin mould" width={1024} height={1280} loading="lazy" className="h-full w-full object-cover" />
+              <img src={contentText(content,"home-story","image",images.storyArtisan)} alt="An artisan placing a pressed flower into a resin mould" width={1024} height={1280} loading="lazy" className="h-full w-full object-cover" />
             </Parallax>
           </RevealImage>
           <Parallax offset={60} className="absolute -right-6 -bottom-10 w-[42%] md:-right-10">
@@ -301,21 +290,21 @@ function BrandStory() {
         </div>
         <div>
           <Reveal>
-            <p className="eyebrow text-gold">Our story</p>
+            <p className="eyebrow text-gold">{contentText(content,"home-story","eyebrow","Our story")}</p>
           </Reveal>
           <Reveal delay={0.1}>
-            <h2 className="display-lg mt-5">More Than Jewellery. A Form of Art.</h2>
+            <h2 className="display-lg mt-5">{contentText(content,"home-story","heading","More Than Jewellery. A Form of Art.")}</h2>
           </Reveal>
           <Reveal delay={0.2}>
             <span className="gold-rule mt-8" />
             <p className="mt-8 text-lg leading-relaxed text-foreground/80">
-              At STEILZA, every creation begins with imagination. We transform colours, textures and artistic inspiration into distinctive jewellery pieces. Each design celebrates individuality and brings a little piece of art into everyday life.
+              {contentText(content,"home-story","description",'At STEILZA, every creation begins with imagination. We transform colours, textures and artistic inspiration into distinctive jewellery pieces. Each design celebrates individuality and brings a little piece of art into everyday life.')}
             </p>
           </Reveal>
           <Reveal delay={0.3}>
             <Magnetic className="mt-10 inline-block">
               <Button variant="outline-dark" size="lg" asChild>
-                <Link to="/our-story">Discover Our Story</Link>
+                <Link to="/our-story">{contentText(content,"home-story","ctaText","Discover Our Story")}</Link>
               </Button>
             </Magnetic>
           </Reveal>
@@ -333,17 +322,18 @@ const pillars = [
 ];
 
 function WhySteilza() {
+  const { content } = useCatalog();
   return (
     <section className="container-lux py-24 md:py-32">
       <Reveal>
-        <SectionHeading eyebrow="Why STEILZA" title="Art, Made to Be Worn" />
+        <SectionHeading contentKey="home-values" eyebrow="Why STEILZA" title="Art, Made to Be Worn" />
       </Reveal>
       <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {pillars.map(({ icon: Icon, title, body }, i) => (
           <Reveal key={title} delay={i * 0.08} className="bg-background px-8 py-12 text-center">
             <Icon className="mx-auto size-8 text-gold" strokeWidth={1} />
-            <h3 className="mt-6 font-display text-2xl">{title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p>
+            <h3 className="mt-6 font-display text-2xl">{contentText(content,"home-values",`title${i}`,title)}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{contentText(content,"home-values",`body${i}`,body)}</p>
           </Reveal>
         ))}
       </div>
@@ -359,24 +349,25 @@ const occasions = [
 ];
 
 function Gifting() {
+  const { content } = useCatalog();
   return (
     <section className="bg-card py-24 md:py-32">
       <div className="container-lux">
         <Reveal>
-          <SectionHeading eyebrow="Gifting" title="Gift Something Different." intro="A handcrafted piece of art says more than any ordinary gift." />
+          <SectionHeading contentKey="home-gifting" eyebrow="Gifting" title="Gift Something Different." intro="A handcrafted piece of art says more than any ordinary gift." />
         </Reveal>
         <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
           {occasions.map(({ icon: Icon, title, note, slug, image }, i) => (
             <Reveal key={title} delay={i * 0.08}>
-            <Link to="/collections/$slug" params={{ slug }} className="group block">
+            <Link to="/collections/$slug" params={{ slug:contentText(content,"home-gifting",`collection${i}`,slug) }} className="group block">
               <div className="relative isolate aspect-[3/4] overflow-hidden rounded-xl">
-                <img src={image} alt={`${title} gift idea`} width={600} height={800} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
+                <img src={contentText(content,"home-gifting",`image${i}`,image)} alt={`${title} gift idea`} width={600} height={800} loading="lazy" className="h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105" />
                 <span className="absolute top-4 left-4 grid size-10 place-items-center rounded-full bg-background/90 text-gold">
                   <Icon className="size-4" strokeWidth={1.5} />
                 </span>
               </div>
-              <h3 className="mt-5 font-display text-2xl group-hover:text-gold">{title}</h3>
-              <p className="eyebrow mt-1 text-[10px] text-muted-foreground">{note}</p>
+              <h3 className="mt-5 font-display text-2xl group-hover:text-gold">{contentText(content,"home-gifting",`title${i}`,title)}</h3>
+              <p className="eyebrow mt-1 text-[10px] text-muted-foreground">{contentText(content,"home-gifting",`note${i}`,note)}</p>
             </Link>
             </Reveal>
           ))}
@@ -390,7 +381,7 @@ function Testimonials() {
   return (
     <section className="curve-bottom bg-navy py-24 text-on-navy md:py-32">
       <div className="container-lux">
-        <SectionHeading eyebrow="Kind words" title="Loved by Our Community" tone="dark" />
+        <SectionHeading contentKey="home-testimonials" eyebrow="Kind words" title="Loved by Our Community" tone="dark" />
         <p className="mt-4 text-center text-xs text-on-navy-muted">Demo reviews for preview only — verified customer reviews appear here once the store is live.</p>
         <Carousel opts={{ align: "start", loop: true }} className="mx-auto mt-14 max-w-5xl">
           <CarouselContent className="-ml-6">
@@ -417,12 +408,12 @@ function Testimonials() {
 }
 
 function InstagramGallery() {
-  const { products, siteSettings } = useCatalog();
+  const { products, siteSettings, content } = useCatalog();
   const shots = products.slice(0, 6);
   return (
     <section className="py-24 md:py-32">
       <div className="container-lux">
-        <SectionHeading eyebrow="@steilza" title="The World of STEILZA" />
+        <SectionHeading contentKey="home-instagram" eyebrow="@steilza" title="The World of STEILZA" />
         <div className="mt-14 grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3">
           {shots.map((p) => (
             <a key={p.slug} href={siteSettings.social.instagram} target="_blank" rel="noreferrer" className="group relative isolate block aspect-square overflow-hidden rounded-md" aria-label={`${p.name} on Instagram`}>
@@ -435,7 +426,7 @@ function InstagramGallery() {
         </div>
         <div className="mt-10 text-center">
           <Button variant="link-gold" className="h-auto px-0 py-2" asChild>
-            <a href={siteSettings.social.instagram} target="_blank" rel="noreferrer">Follow us on Instagram</a>
+            <a href={siteSettings.social.instagram} target="_blank" rel="noreferrer">{contentText(content,"home-instagram","ctaText","Follow us on Instagram")}</a>
           </Button>
         </div>
       </div>
@@ -444,12 +435,13 @@ function InstagramGallery() {
 }
 
 function NewsletterBand() {
+  const { content } = useCatalog();
   return (
     <section className="curve-top bg-secondary py-20 md:py-28">
       <div className="container-lux max-w-2xl text-center">
-        <p className="eyebrow text-gold">Newsletter</p>
-        <h2 className="display-lg mt-4">Stay Inspired.</h2>
-        <p className="mt-4 text-muted-foreground">Be the first to see new collections, studio stories and gifting edits.</p>
+        <p className="eyebrow text-gold">{contentText(content,"home-newsletter","eyebrow","Newsletter")}</p>
+        <h2 className="display-lg mt-4">{contentText(content,"home-newsletter","heading","Stay Inspired.")}</h2>
+        <p className="mt-4 text-muted-foreground">{contentText(content,"home-newsletter","description","Be the first to see new collections, studio stories and gifting edits.")}</p>
         <div className="mx-auto mt-10 max-w-md">
           <NewsletterForm />
         </div>
