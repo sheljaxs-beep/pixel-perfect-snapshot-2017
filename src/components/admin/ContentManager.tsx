@@ -29,6 +29,7 @@ function SectionEditor({definition,initial,status}:{definition:ContentSection;in
  const save=useServerFn(saveWebsiteContent);const client=useQueryClient();
  const update=(key:string,value:unknown)=>setData(prev=>({...prev,[key]:value}));
  async function submit(status:'draft'|'published') {
+  if (status==='draft' && initial && !window.confirm('Saving this section as a draft removes its current published customization. The store will use its original content until you publish again. Continue?')) return;
   if (definition.slug==='catalog-mode' && data['enabled']===true && status==='published' && !window.confirm('Switch to live inventory? Demo products will disappear. Only your published products, categories and collections will be visible.')) return;
   setBusy(true);setError('');try { await save({data:{slug:definition.slug,status,data}});await client.invalidateQueries();toast.success(status==='published'?'Store updated':'Draft saved');}catch(err){setError(err instanceof Error?err.message:'Unable to save');}finally{setBusy(false);}
  }

@@ -46,7 +46,7 @@ export function ProductListing({
 
   return (
     <div className="container-lux py-12 md:py-16">
-      <div className="flex items-center justify-between gap-4 border-b border-border pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
         <div className="flex items-center gap-4">
           <Button variant="outline-dark" size="sm" className="lg:hidden" onClick={() => setSheetOpen(true)}>
             <SlidersHorizontal /> Filters {activeCount > 0 && `(${activeCount})`}

@@ -15,4 +15,4 @@
 
 - [ ] Admin invitations — authorised managers receive secure account setup links; configure and verify the owner sign-in.
 
-- [ ] Admin customisation — structured website editor, homepage visibility/order, logos, contact/social, story, policies and live published content.
+- [x] Admin customisation — structured website editor, homepage visibility/order, logos, contact/social, story, policies and live published content; verified draft privacy and publishing on desktop/mobile.

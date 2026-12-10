@@ -101,7 +101,7 @@ function StoryHero() {
         <h1 className="display-xl animate-fade-up mt-5 max-w-2xl text-on-navy [animation-delay:200ms]">
           {content["story-hero"]?.["heading"] ? String(content["story-hero"]["heading"]) : <>More Than Jewellery. A Form of <em className="font-normal text-gold-light">Art.</em></>}
         </h1>
-        {content["story-hero"]?.["description"] && <p className="mt-6 max-w-xl text-on-navy-muted">{String(content["story-hero"]["description"])}</p>}
+        {typeof content["story-hero"]?.["description"] === 'string' && <p className="mt-6 max-w-xl text-on-navy-muted">{String(content["story-hero"]?.["description"])}</p>}
         <span className="gold-rule animate-fade-up mt-10 [animation-delay:320ms]" />
       </div>
       <div aria-hidden className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
@@ -170,7 +170,7 @@ function Process() {
         <Reveal delay={0.1}>
           <h2 className="display-lg mt-4 text-center text-on-navy">{contentText(content,"story-process","heading","From Imagination to Heirloom")}</h2>
         </Reveal>
-        {content["story-process"]?.["description"] && <p className="mx-auto mt-6 max-w-2xl text-center text-on-navy-muted">{String(content["story-process"]["description"])}</p>}
+        {typeof content["story-process"]?.["description"] === 'string' && <p className="mx-auto mt-6 max-w-2xl text-center text-on-navy-muted">{String(content["story-process"]?.["description"])}</p>}
         <div className="mt-16 grid gap-px overflow-hidden rounded-xl border border-navy-line bg-navy-line sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <div key={s.n} className="group relative overflow-hidden bg-navy p-10 transition-colors duration-700 hover:bg-navy-deep">
@@ -226,7 +226,7 @@ function Closing() {
         <Reveal delay={0.15}>
           <h2 className="display-lg mt-12 max-w-2xl">{contentText(content,"story-closing","heading","Find the piece that tells your story.")}</h2>
         </Reveal>
-        {content["story-closing"]?.["description"] && <p className="mt-6 max-w-xl text-muted-foreground">{String(content["story-closing"]["description"])}</p>}
+        {typeof content["story-closing"]?.["description"] === 'string' && <p className="mt-6 max-w-xl text-muted-foreground">{String(content["story-closing"]?.["description"])}</p>}
         <Reveal delay={0.25}>
           <Magnetic className="mt-10 inline-block">
             <Button variant="navy" size="xl" asChild>
